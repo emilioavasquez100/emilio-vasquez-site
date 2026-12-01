@@ -73,7 +73,7 @@ const quotes = [
       <!-- MIDDLE: Name & Title (Fixed Height to prevent layout shift) -->
       <div style="
         align-self: flex-start;
-        height: 150px; /* Fixed height ensures space is reserved */
+        height: 150px;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -88,18 +88,18 @@ const quotes = [
       <!-- BOTTOM: Rotating Quotes Overlay (Slide-in Animation) -->
       <div id="quote-wrapper" style="
         width: 100%;
-        height: 80px;
+        height: 120px; /* Increased height to prevent clipping */
         display: flex;
         justify-content: center;
         align-items: center;
-        overflow: hidden; /* Catches the slide-in */
+        overflow: hidden;
       ">
         <div id="quote-container" style="
           text-align: center;
           max-width: 800px;
           width: 100%;
           opacity: 0;
-          transform: translateX(50px); /* Start off-screen right */
+          transform: translateX(50px);
           transition: opacity 1s ease, transform 1s ease;
         ">
           <p id="quote-text" style="
@@ -170,42 +170,34 @@ const quotes = [
     let currentIndex = 0;
 
     function rotateQuote() {
-      // 1. Hide current quote (fade out + slide left slightly)
       container.style.opacity = '0';
       container.style.transform = 'translateX(-50px)';
 
       setTimeout(() => {
-        // 2. Update Text
         currentIndex = (currentIndex + 1) % quotes.length;
         textEl.textContent = `"${quotes[currentIndex].text}"`;
         authorEl.textContent = `— ${quotes[currentIndex].author}`;
 
-        // 3. Prepare for entrance (move to right off-screen)
         container.style.transition = 'none';
         container.style.transform = 'translateX(50px)';
         
-        // 4. Force reflow to apply the position change instantly
         void container.offsetWidth; 
 
-        // 5. Animate in (fade in + slide from right to center)
         container.style.transition = 'opacity 1s ease, transform 1s ease';
         container.style.opacity = '1';
         container.style.transform = 'translateX(0)';
-      }, 1000); // 1s transition out, then it slides in over 1s
+      }, 1000);
     }
 
     if (container && textEl && authorEl) {
-      // Initialize first quote
       textEl.textContent = `"${quotes[0].text}"`;
       authorEl.textContent = `— ${quotes[0].author}`;
       
-      // Trigger initial entrance
       setTimeout(() => {
         container.style.opacity = '1';
         container.style.transform = 'translateX(0)';
       }, 100);
 
-      // Rotate every 10 seconds
       setInterval(rotateQuote, 10000);
     }
   </script>
