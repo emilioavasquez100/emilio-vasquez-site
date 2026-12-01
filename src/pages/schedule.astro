@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Schedule">
+  <section style="padding: 5rem 0;">
+    <div class="container" style="max-width: 800px;">
+      
+      <h1 style="font-size: 3rem; margin-bottom: 3rem;">Upcoming Performances</h1>
+
+      <!-- Performance 1 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-bottom: 1px solid #e0e0e0;">
+        <div>
+          <p style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--accent-color);">
+            Le Nozze di Figaro (Figaro)
+          </p>
+          <p style="color: var(--secondary-text); margin-top: 0.5rem;">
+            The Metropolitan Opera, New York, NY
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <p style="font-weight: 500;">Dec 15, 2023</p>
+          <a href="#" style="color: var(--accent-color); text-decoration: underline; font-size: 0.9rem;">Tickets</a>
+        </div>
+      </div>
+
+      <!-- Performance 2 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-bottom: 1px solid #e0e0e0;">
+        <div>
+          <p style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--accent-color);">
+            Wozzeck (Wozzeck)
+          </p>
+          <p style="color: var(--secondary-text); margin-top: 0.5rem;">
+            Deutsche Oper Berlin, Berlin, Germany
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <p style="font-weight: 500;">Jan 10, 2024</p>
+          <a href="#" style="color: var(--accent-color); text-decoration: underline; font-size: 0.9rem;">Tickets</a>
+        </div>
+      </div>
+
+      <!-- Performance 3 -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 2rem 0; border-bottom: 1px solid #e0e0e0;">
+        <div>
+          <p style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--accent-color);">
+            Lieder Recital
+          </p>
+          <p style="color: var(--secondary-text); margin-top: 0.5rem;">
+            Carnegie Hall, New York, NY
+          </p>
+        </div>
+        <div style="text-align: right;">
+          <p style="font-weight: 500;">Feb 5, 2024</p>
+          <a href="#" style="color: var(--accent-color); text-decoration: underline; font-size: 0.9rem;">Tickets</a>
+        </div>
+      </div>
+
+      <p style="margin-top: 3rem; color: var(--secondary-text); font-style: italic;">
+        For booking inquiries, please <a href="/contact" style="color: var(--accent-color); text-decoration: underline;">contact management</a>.
+      </p>
+
+    </div>
+  </section>
+</Base>

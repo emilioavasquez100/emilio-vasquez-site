@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact">
+  <section style="padding: 5rem 0;">
+    <div class="container" style="max-width: 600px;">
+      
+      <h1 style="font-size: 3rem; margin-bottom: 1rem; text-align: center;">Contact</h1>
+      <p style="text-align: center; color: var(--secondary-text); margin-bottom: 3rem;">
+        For booking, press, or general inquiries, please use the form below.
+      </p>
+
+      <!-- 
+        Note: This is a static form. To make it actually send emails, 
+        you would typically connect it to a service like Formspree or Netlify Forms. 
+        For now, this is the visual layout.
+      -->
+      <form style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Name</label>
+          <input type="text" name="name" required style="width: 100%; padding: 1rem; border: 1px solid #e0e0e0; border-radius: 2px; font-family: var(--font-sans);" />
+        </div>
+
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Email</label>
+          <input type="email" name="email" required style="width: 100%; padding: 1rem; border: 1px solid #e0e0e0; border-radius: 2px; font-family: var(--font-sans);" />
+        </div>
+
+        <div>
+          <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Message</label>
+          <textarea name="message" rows="5" required style="width: 100%; padding: 1rem; border: 1px solid #e0e0e0; border-radius: 2px; font-family: var(--font-sans);"></textarea>
+        </div>
+
+        <button type="submit" style="padding: 1rem 2rem; background: var(--accent-color); color: white; border: none; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; cursor: pointer;">
+          Send Message
+        </button>
+
+      </form>
+
+      <div style="margin-top: 4rem; text-align: center; color: var(--secondary-text);">
+        <p style="font-weight: 500; margin-bottom: 0.5rem;">Management & Booking</p>
+        <p>agency@emiliovasquez.com</p>
+      </div>
+
+    </div>
+  </section>
+</Base>

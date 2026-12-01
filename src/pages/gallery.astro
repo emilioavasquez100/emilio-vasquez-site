@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Gallery">
+  <section style="padding: 5rem 0;">
+    <div class="container">
+      <h1 style="font-size: 3rem; margin-bottom: 3rem; text-align: center;">Gallery</h1>
+      
+      <!-- Photo Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem;">
+        
+        <!-- Replace these src paths with your actual image files in /public -->
+        <img src="/IMG_3401.JPG" alt="Stage Performance" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px;" />
+        <img src="/IMG_3401.JPG" alt="Promo Portrait" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px;" />
+        <img src="/IMG_3401.JPG" alt="Rehearsal" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px;" />
+        <img src="/IMG_3401.JPG" alt="On Stage" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px;" />
+        <img src="/IMG_3401.JPG" alt="With Orchestra" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px;" />
+        <img src="/IMG_3401.JPG" alt="Backstage" style="width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 2px;" />
+
+      </div>
+    </div>
+  </section>
+</Base>

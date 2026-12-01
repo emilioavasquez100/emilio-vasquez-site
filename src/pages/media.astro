@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Media">
+  <section style="padding: 5rem 0;">
+    <div class="container">
+      <h1 style="font-size: 3rem; margin-bottom: 3rem; text-align: center;">Media & Videos</h1>
+      
+      <!-- Video Grid -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        
+        <!-- Video 1 -->
+        <div style="aspect-ratio: 16/9; background: #e0e0e0; border-radius: 4px; overflow: hidden; position: relative;">
+          <!-- This is a placeholder. Replace the src with your YouTube/Vimeo embed -->
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+            title="Performance Excerpt" 
+            style="width: 100%; height: 100%; border: none;" 
+            allowfullscreen>
+          </iframe>
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; font-family: var(--font-sans); font-size: 0.9rem;">
+            "Nessun Dorma" - Turandot
+          </div>
+        </div>
+
+        <!-- Video 2 -->
+        <div style="aspect-ratio: 16/9; background: #e0e0e0; border-radius: 4px; overflow: hidden; position: relative;">
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+            title="Lieder Recital" 
+            style="width: 100%; height: 100%; border: none;" 
+            allowfullscreen>
+          </iframe>
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; font-family: var(--font-sans); font-size: 0.9rem;">
+            "Er, der kein Gluck kann finden" - Die Fischerin
+          </div>
+        </div>
+
+        <!-- Video 3 -->
+        <div style="aspect-ratio: 16/9; background: #e0e0e0; border-radius: 4px; overflow: hidden; position: relative;">
+          <iframe 
+            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+            title="Interview" 
+            style="width: 100%; height: 100%; border: none;" 
+            allowfullscreen>
+          </iframe>
+          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; font-family: var(--font-sans); font-size: 0.9rem;">
+            Interview: The Art of the Baritone
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</Base>

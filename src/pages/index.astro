@@ -1,16 +1,49 @@
 ---
+// src/pages/index.astro
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Home">
+  <section class="hero-section">
+    <h1 class="hero-title">Emilio Vasquez</h1>
+    <p class="hero-subtitle">Baritone</p>
+    
+    <!-- Call to Action Button -->
+    <a href="/schedule" style="margin-top: 2rem; padding: 1rem 2rem; border: 1px solid var(--accent-color); color: var(--accent-color); font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">
+      View Schedule
+    </a>
+  </section>
+
+  <!-- Social Proof / Acclaim Section -->
+  <section style="padding: 5rem 0;">
+    <div class="container">
+      <h2 style="text-align: center; margin-bottom: 3rem;">Critical Acclaim</h2>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <!-- Quote 1 -->
+        <div style="text-align: center;">
+          <blockquote style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--text-color);">
+            "A baritone of rare power and exquisite taste."
+          </blockquote>
+          <cite style="display: block; margin-top: 1rem; font-size: 0.9rem; color: var(--secondary-text);">— The New York Times</cite>
+        </div>
+
+        <!-- Quote 2 -->
+        <div style="text-align: center;">
+          <blockquote style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--text-color);">
+            "Vasquez commands the stage with magnetic presence."
+          </blockquote>
+          <cite style="display: block; margin-top: 1rem; font-size: 0.9rem; color: var(--secondary-text);">— The Guardian</cite>
+        </div>
+
+        <!-- Quote 3 -->
+        <div style="text-align: center;">
+          <blockquote style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--text-color);">
+            "His lyricism is a masterclass in vocal control."
+          </blockquote>
+          <cite style="display: block; margin-top: 1rem; font-size: 0.9rem; color: var(--secondary-text);">— NPR</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

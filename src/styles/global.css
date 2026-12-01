@@ -1,0 +1,74 @@
+:root {
+  /* Option C: Minimalist / Gallery Vibe */
+  --bg-color: #FDFBF7;       /* Warm Cream */
+  --text-color: #1A1A1A;     /* Near Black */
+  --accent-color: #1A2B4C;   /* Deep Muted Navy */
+  --secondary-text: #555555; /* Soft Gray */
+  
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--accent-color);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent-color);
+}
+
+/* Utility Classes */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hero-section {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(rgba(253, 251, 247, 0.8), rgba(253, 251, 247, 1)), url('/placeholder-hero.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  color: var(--secondary-text);
+  font-family: var(--font-sans);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
