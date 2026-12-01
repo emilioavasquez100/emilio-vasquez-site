@@ -52,7 +52,7 @@ const quotes = [
       z-index: 10;
       display: flex;
       flex-direction: column;
-      padding: 2rem 4rem;
+      padding: 0 4rem; /* Horizontal padding only */
       box-sizing: border-box;
     ">
       
@@ -61,8 +61,9 @@ const quotes = [
         display: flex;
         justify-content: center;
         gap: 2.5rem;
-        padding: 2rem;
-        margin: -2rem -4rem; /* Counteract container padding to stay full width */
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        margin: 0;
         background-color: transparent;
         transition: background-color 0.5s ease, padding 0.5s ease;
         font-family: var(--font-sans);
@@ -137,8 +138,8 @@ const quotes = [
   <!-- This section sits ON TOP of the fixed hero as you scroll -->
   <div style="
     position: relative;
-    z-index: 100; /* Ensures content appears above the fixed hero */
-    margin-top: 100vh; /* Pushes this section below the fixed hero initially */
+    z-index: 100;
+    margin-top: 100vh;
   ">
     <!-- SCHEDULE SECTION -->
     <section style="
@@ -225,19 +226,18 @@ const quotes = [
     
     const handleScroll = () => {
       if (!nav) return;
-      // If user has scrolled down at all (even 10px), make nav visible
       if (window.scrollY > 10) {
         nav.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-        nav.style.padding = '1rem'; /* Slightly tighter when active */
+        nav.style.paddingTop = '1rem';
+        nav.style.paddingBottom = '1rem';
       } else {
         nav.style.backgroundColor = 'transparent';
-        nav.style.padding = '2rem';
+        nav.style.paddingTop = '2rem';
+        nav.style.paddingBottom = '2rem';
       }
     };
 
-    // Listen for scroll events
     window.addEventListener('scroll', handleScroll);
-    // Run once on load to set initial state
     handleScroll();
   </script>
 
