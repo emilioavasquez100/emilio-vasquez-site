@@ -52,7 +52,7 @@ const quotes = [
       box-sizing: border-box;
     ">
       
-      <!-- TOP: Custom Navigation Overlay (Line removed) -->
+      <!-- TOP: Custom Navigation Overlay -->
       <nav style="
         display: flex;
         justify-content: center;
@@ -70,35 +70,43 @@ const quotes = [
         <a href="/contact" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; font-weight: 400;">Contact</a>
       </nav>
 
-      <!-- MIDDLE: Name & Title (Fixed position to separate from quotes) -->
+      <!-- MIDDLE: Name & Title (Fixed Height to prevent layout shift) -->
       <div style="
         align-self: flex-start;
-        margin-bottom: 2rem; 
-        margin-top: auto; /* Pushes title to vertical center-ish */
+        height: 150px; /* Fixed height ensures space is reserved */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
       ">
         <h1 style="color: white; font-family: var(--font-serif); font-size: 4.5rem; line-height: 1.1; margin: 0; letter-spacing: 2px;">Emilio Vasquez</h1>
         <p style="color: #ddd; font-family: var(--font-sans); font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; font-weight: 300;">Baritone</p>
       </div>
 
       <!-- Spacer to push quotes to the very bottom -->
-      <div style="flex-grow: 1; margin-bottom: 2rem;"></div>
+      <div style="flex-grow: 1;"></div>
 
-      <!-- BOTTOM: Rotating Quotes Overlay -->
-      <div id="quote-container" style="
+      <!-- BOTTOM: Rotating Quotes Overlay (Slide-in Animation) -->
+      <div id="quote-wrapper" style="
         width: 100%;
-        height: 80px; /* Increased height to accommodate larger text */
+        height: 80px;
         display: flex;
         justify-content: center;
         align-items: center;
-        opacity: 0;
-        transition: opacity 1s ease-in-out;
+        overflow: hidden; /* Catches the slide-in */
       ">
-        <div style="text-align: center; max-width: 800px;">
+        <div id="quote-container" style="
+          text-align: center;
+          max-width: 800px;
+          width: 100%;
+          opacity: 0;
+          transform: translateX(50px); /* Start off-screen right */
+          transition: opacity 1s ease, transform 1s ease;
+        ">
           <p id="quote-text" style="
             font-family: var(--font-serif);
             font-style: italic;
             color: rgba(255, 255, 255, 0.95);
-            font-size: 1.8rem; /* Increased size */
+            font-size: 1.8rem;
             margin: 0 0 0.8rem 0;
             line-height: 1.4;
           "></p>
@@ -115,7 +123,7 @@ const quotes = [
     </div>
   </section>
 
-  <!-- 2. SCHEDULE SECTION (Seamless transition - border removed) -->
+  <!-- 2. SCHEDULE SECTION (Seamless transition) -->
   <section style="
     background-color: #000;
     color: white;
@@ -146,7 +154,7 @@ const quotes = [
     </p>
   </section>
 
-  <!-- JavaScript for Rotating Quotes -->
+  <!-- JavaScript for Rotating Quotes (Slide-Right Logic) -->
   <script>
     const quotes = [
       { text: "Powerfully malevolent... He oozed charm from every pore... and sang beautifully.", author: "Michael Caruso, Chestnut Hill Local" },
@@ -162,22 +170,42 @@ const quotes = [
     let currentIndex = 0;
 
     function rotateQuote() {
+      // 1. Hide current quote (fade out + slide left slightly)
       container.style.opacity = '0';
-      
+      container.style.transform = 'translateX(-50px)';
+
       setTimeout(() => {
+        // 2. Update Text
         currentIndex = (currentIndex + 1) % quotes.length;
         textEl.textContent = `"${quotes[currentIndex].text}"`;
         authorEl.textContent = `— ${quotes[currentIndex].author}`;
+
+        // 3. Prepare for entrance (move to right off-screen)
+        container.style.transition = 'none';
+        container.style.transform = 'translateX(50px)';
+        
+        // 4. Force reflow to apply the position change instantly
+        void container.offsetWidth; 
+
+        // 5. Animate in (fade in + slide from right to center)
+        container.style.transition = 'opacity 1s ease, transform 1s ease';
         container.style.opacity = '1';
-      }, 500);
+        container.style.transform = 'translateX(0)';
+      }, 1000); // 1s transition out, then it slides in over 1s
     }
 
     if (container && textEl && authorEl) {
+      // Initialize first quote
       textEl.textContent = `"${quotes[0].text}"`;
       authorEl.textContent = `— ${quotes[0].author}`;
-      container.style.opacity = '1';
       
-      // CHANGED: 10 second interval
+      // Trigger initial entrance
+      setTimeout(() => {
+        container.style.opacity = '1';
+        container.style.transform = 'translateX(0)';
+      }, 100);
+
+      // Rotate every 10 seconds
       setInterval(rotateQuote, 10000);
     }
   </script>
