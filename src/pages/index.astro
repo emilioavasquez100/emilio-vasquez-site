@@ -22,7 +22,6 @@ const quotes = [
 ];
 ---
 
-<!-- Pass hideHeader and hideFooter to remove standard layout elements -->
 <Base title="Home" hideHeader hideFooter>
 
   <!-- 1. HERO SECTION (Full Screen Black/Vignette) -->
@@ -36,7 +35,7 @@ const quotes = [
     <div style="
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.85) 100%), url('/images/hero.jpg');
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%), url('/images/hero.jpg');
       background-size: cover;
       background-position: center;
       z-index: 1;
@@ -53,14 +52,12 @@ const quotes = [
       box-sizing: border-box;
     ">
       
-      <!-- TOP: Custom Navigation Overlay -->
+      <!-- TOP: Custom Navigation Overlay (Line removed) -->
       <nav style="
         display: flex;
-        justify-content: center; /* Centered to look like a floating menu */
+        justify-content: center;
         gap: 2.5rem;
         padding-bottom: 2rem;
-        border-bottom: 1px solid rgba(255,255,255,0.1);
-        margin-bottom: 2rem;
         font-family: var(--font-sans);
         font-size: 0.8rem;
         text-transform: uppercase;
@@ -73,19 +70,23 @@ const quotes = [
         <a href="/contact" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.3s; font-weight: 400;">Contact</a>
       </nav>
 
-      <!-- MIDDLE: Name & Title (Top Left) -->
-      <div style="align-self: flex-start;">
+      <!-- MIDDLE: Name & Title (Fixed position to separate from quotes) -->
+      <div style="
+        align-self: flex-start;
+        margin-bottom: 2rem; 
+        margin-top: auto; /* Pushes title to vertical center-ish */
+      ">
         <h1 style="color: white; font-family: var(--font-serif); font-size: 4.5rem; line-height: 1.1; margin: 0; letter-spacing: 2px;">Emilio Vasquez</h1>
         <p style="color: #ddd; font-family: var(--font-sans); font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; font-weight: 300;">Baritone</p>
       </div>
 
-      <!-- Spacer to push quotes to bottom -->
-      <div style="flex-grow: 1;"></div>
+      <!-- Spacer to push quotes to the very bottom -->
+      <div style="flex-grow: 1; margin-bottom: 2rem;"></div>
 
       <!-- BOTTOM: Rotating Quotes Overlay -->
       <div id="quote-container" style="
         width: 100%;
-        height: 60px;
+        height: 80px; /* Increased height to accommodate larger text */
         display: flex;
         justify-content: center;
         align-items: center;
@@ -96,13 +97,14 @@ const quotes = [
           <p id="quote-text" style="
             font-family: var(--font-serif);
             font-style: italic;
-            color: rgba(255, 255, 255, 0.9);
-            font-size: 1.5rem;
-            margin: 0 0 0.5rem 0;
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.8rem; /* Increased size */
+            margin: 0 0 0.8rem 0;
+            line-height: 1.4;
           "></p>
           <span id="quote-author" style="
             font-family: var(--font-sans);
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.6);
             text-transform: uppercase;
             letter-spacing: 1px;
@@ -113,13 +115,12 @@ const quotes = [
     </div>
   </section>
 
-  <!-- 2. SCHEDULE SECTION (Black background to match hero) -->
+  <!-- 2. SCHEDULE SECTION (Seamless transition - border removed) -->
   <section style="
     background-color: #000;
     color: white;
     text-align: center;
     padding: 5rem 2rem;
-    border-top: 1px solid rgba(255,255,255,0.1);
   ">
     <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 2rem; font-weight: 400;">Upcoming Performances</h2>
     
@@ -175,7 +176,9 @@ const quotes = [
       textEl.textContent = `"${quotes[0].text}"`;
       authorEl.textContent = `— ${quotes[0].author}`;
       container.style.opacity = '1';
-      setInterval(rotateQuote, 6000);
+      
+      // CHANGED: 10 second interval
+      setInterval(rotateQuote, 10000);
     }
   </script>
 
