@@ -45,32 +45,35 @@ const quotes = [
       z-index: 1;
     "></div>
 
-    <!-- Main Content Container (Inside Fixed Hero) -->
+    <!-- Main Content Container (No Horizontal Padding to allow Nav to stretch) -->
     <div style="
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
       z-index: 10;
       display: flex;
       flex-direction: column;
-      padding: 0 4rem; /* Horizontal padding only */
       box-sizing: border-box;
     ">
       
-      <!-- TOP: Custom Navigation (Fixed) -->
+      <!-- TOP: Custom Navigation (Full Width) -->
       <nav id="floating-nav" style="
         display: flex;
         justify-content: center;
         gap: 2.5rem;
         padding-top: 2rem;
         padding-bottom: 2rem;
-        margin: 0;
+        /* This padding + negative margin trick allows the BG to go edge-to-edge */
+        padding-left: 4rem;
+        padding-right: 4rem;
+        margin-left: -4rem; 
+        margin-right: -4rem;
         background-color: transparent;
         transition: background-color 0.5s ease, padding 0.5s ease;
         font-family: var(--font-sans);
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 1.5px;
-        width: 100%;
+        width: calc(100% + 8rem); /* Explicitly set to stretch */
         box-sizing: border-box;
       ">
         <a href="/bio" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Bio</a>
@@ -80,10 +83,12 @@ const quotes = [
         <a href="/contact" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Contact</a>
       </nav>
 
-      <!-- MIDDLE: Name & Title -->
+      <!-- MIDDLE: Name & Title (Re-apply padding here since we removed it from parent) -->
       <div style="
         align-self: flex-start;
         margin-top: 2rem;
+        margin-left: 4rem; /* Indent to match old container padding */
+        margin-right: 4rem;
         height: 150px;
         display: flex;
         flex-direction: column;
@@ -104,6 +109,9 @@ const quotes = [
         justify-content: center;
         align-items: center;
         overflow: hidden;
+        padding-left: 4rem;
+        padding-right: 4rem;
+        box-sizing: border-box;
       ">
         <div id="quote-container" style="
           text-align: center;
@@ -135,7 +143,6 @@ const quotes = [
   </section>
 
   <!-- 2. SCROLLABLE CONTENT (The "Foreground" Layer) -->
-  <!-- This section sits ON TOP of the fixed hero as you scroll -->
   <div style="
     position: relative;
     z-index: 100;
@@ -242,3 +249,4 @@ const quotes = [
   </script>
 
 </Base>
+
