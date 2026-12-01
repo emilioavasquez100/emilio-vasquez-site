@@ -4,15 +4,9 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Home">
-  <section class="hero-section">
-    <h1 class="hero-title">Emilio Vasquez</h1>
-    <p class="hero-subtitle">Baritone</p>
-    
-    <!-- Call to Action Button -->
-    <a href="/schedule" style="margin-top: 2rem; padding: 1rem 2rem; border: 1px solid var(--accent-color); color: var(--accent-color); font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">
-      View Schedule
-    </a>
- <section class="hero-section" style="
+  
+  <!-- 1. HERO SECTION (With Background Image) -->
+  <section class="hero-section" style="
     background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('/images/hero.jpg');
     background-size: cover;
     background-position: center;
@@ -22,19 +16,32 @@ import Base from '../layouts/Base.astro';
     justify-content: center;
     align-items: center;
     text-align: center;
-">
+  ">
     <h1 class="hero-title" style="color: white; font-size: 4rem; margin-bottom: 1rem;">Emilio Vasquez</h1>
     <p class="hero-subtitle" style="color: #ddd; font-size: 1.5rem; margin-bottom: 2rem;">Baritone</p>
     
-    <a href="/schedule" style="margin-top: 2rem; padding: 1rem 2rem; border: 1px solid white; color: white; background: transparent; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; text-decoration: none;">
+    <a href="/schedule" style="
+      margin-top: 2rem; 
+      padding: 1rem 2rem; 
+      border: 1px solid white; 
+      color: white; 
+      background: transparent; 
+      font-weight: 500; 
+      text-transform: uppercase; 
+      letter-spacing: 1px; 
+      text-decoration: none;
+    ">
       View Schedule
     </a>
-</section>
+  </section>
 
-  <!-- Social Proof / Acclaim Section -->
-  <section style="padding: 5rem 0;">
-    <div class="container">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-top: 2rem;">
+  <!-- 2. CRITICAL ACCLAIM SECTION -->
+  <section style="padding: 5rem 2rem; background-color: #fdfdfd;">
+    <div class="container" style="max-width: 1000px; margin: 0 auto;">
+      <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2rem; color: #333;">Critical Acclaim</h2>
+      
+      <!-- Grid Layout for Quotes -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
         
         <!-- Quote 1: Michael Caruso -->
         <div>
@@ -69,25 +76,7 @@ import Base from '../layouts/Base.astro';
         </div>
 
       </div>
->
-        </div>
-
-        <!-- Quote 2 -->
-        <div style="text-align: center;">
-          <blockquote style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--text-color);">
-            "Vasquez commands the stage with magnetic presence."
-          </blockquote>
-          <cite style="display: block; margin-top: 1rem; font-size: 0.9rem; color: var(--secondary-text);">— The Guardian</cite>
-        </div>
-
-        <!-- Quote 3 -->
-        <div style="text-align: center;">
-          <blockquote style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; color: var(--text-color);">
-            "His lyricism is a masterclass in vocal control."
-          </blockquote>
-          <cite style="display: block; margin-top: 1rem; font-size: 0.9rem; color: var(--secondary-text);">— NPR</cite>
-        </div>
-      </div>
     </div>
   </section>
+
 </Base>
