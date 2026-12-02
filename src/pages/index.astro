@@ -15,17 +15,17 @@ import Base from '../layouts/Base.astro';
     overflow: hidden;
     z-index: 1;
   ">
-    <!-- Background Image Layer -->
+    <!-- Background Image Layer (UPDATED PATH) -->
     <div style="
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%), url('/images/hero.jpg');
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%), url('/images/hero2.jpg');
       background-size: cover;
       background-position: center;
       z-index: 1;
     "></div>
 
-    <!-- Main Content Container (No Horizontal Padding to allow Nav to stretch) -->
+    <!-- Main Content Container -->
     <div style="
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
@@ -35,14 +35,13 @@ import Base from '../layouts/Base.astro';
       box-sizing: border-box;
     ">
       
-      <!-- TOP: Custom Navigation (Full Width) -->
+      <!-- TOP: Custom Navigation -->
       <nav id="floating-nav" style="
         display: flex;
         justify-content: center;
         gap: 2.5rem;
         padding-top: 2rem;
         padding-bottom: 2rem;
-        /* This padding + negative margin trick allows the BG to go edge-to-edge */
         padding-left: 4rem;
         padding-right: 4rem;
         margin-left: -4rem; 
@@ -53,7 +52,7 @@ import Base from '../layouts/Base.astro';
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 1.5px;
-        width: calc(100% + 8rem); /* Explicitly set to stretch */
+        width: calc(100% + 8rem);
         box-sizing: border-box;
       ">
         <a href="/bio" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Bio</a>
@@ -63,11 +62,11 @@ import Base from '../layouts/Base.astro';
         <a href="/contact" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Contact</a>
       </nav>
 
-      <!-- MIDDLE: Name & Title (Re-apply padding here since we removed it from parent) -->
+      <!-- MIDDLE: Name & Title -->
       <div style="
         align-self: flex-start;
         margin-top: 2rem;
-        margin-left: 4rem; /* Indent to match old container padding */
+        margin-left: 4rem;
         margin-right: 4rem;
         height: 150px;
         display: flex;
@@ -78,7 +77,7 @@ import Base from '../layouts/Base.astro';
         <p style="color: #ddd; font-family: var(--font-sans); font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; font-weight: 300;">Baritone</p>
       </div>
 
-      <!-- Spacer to push quotes to bottom -->
+      <!-- Spacer -->
       <div style="flex-grow: 1;"></div>
 
       <!-- BOTTOM: Rotating Quotes & Scroll Indicator -->
@@ -94,7 +93,6 @@ import Base from '../layouts/Base.astro';
         box-sizing: border-box;
         position: relative;
       ">
-        <!-- The Quote Text -->
         <div id="quote-container" style="
           text-align: center;
           max-width: 800px;
@@ -120,10 +118,10 @@ import Base from '../layouts/Base.astro';
           "></span>
         </div>
 
-        <!-- NEW: Scroll Indicator (Bottom Right) -->
+        <!-- Scroll Indicator -->
         <div id="scroll-indicator" style="
           position: absolute;
-          right: 4rem; /* Matches container padding */
+          right: 4rem;
           bottom: 2.5rem;
           display: flex;
           flex-direction: column;
@@ -151,7 +149,7 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- 2. SCROLLABLE CONTENT (The "Foreground" Layer) -->
+  <!-- 2. SCROLLABLE CONTENT -->
   <div style="
     position: relative;
     z-index: 100;
@@ -163,13 +161,36 @@ import Base from '../layouts/Base.astro';
       background-color: #000;
       color: white;
       text-align: center;
-      padding: 5rem 2rem;
+      padding: 6rem 2rem;
     ">
       <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 2rem; font-weight: 400;">Upcoming Performances</h2>
-      
+
+      <!-- NEW: Snapshot List -->
+      <div style="
+        display: flex;
+        justify-content: center;
+        margin-bottom: 3rem;
+      ">
+        <div style="
+          max-width: 500px;
+          width: 100%;
+          border-left: 2px solid #444;
+          padding-left: 2rem;
+          text-align: left;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        ">
+          <div style="display: flex; flex-direction: column;">
+            <span style="font-family: var(--font-serif); font-size: 1.5rem; color: #fff;">Handel's <em>Messiah</em></span>
+            <span style="font-family: var(--font-sans); font-size: 0.9rem; color: #888; margin-top: 0.25rem;">Wichita Symphony · Bass Soloist</span>
+            <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #666; margin-top: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">Sun, Dec 6 · 3:00 PM</span>
+          </div>
+        </div>
+      </div>
+
       <a href="/schedule" style="
         display: inline-block;
-        margin-top: 1rem;
         padding: 1rem 3rem;
         border: 1px solid white;
         color: white;
@@ -184,22 +205,23 @@ import Base from '../layouts/Base.astro';
         View Full Schedule
       </a>
       
-      <p style="color: #888; margin-top: 2rem; font-size: 0.9rem;">
+      <!-- MOVED: Inquiries & Booking -->
+      <p style="color: #888; margin-top: 3rem; margin-bottom: 0; font-size: 0.9rem;">
         <a href="/contact" style="color: #ccc; text-decoration: none; border-bottom: 1px solid #555;">Inquiries & Booking</a>
       </p>
     </section>
 
-    <!-- NEW: SHORT BIO SECTION (Sticky Image + Scrolling Text) -->
+    <!-- SHORT BIO SECTION (Sticky Image + Scrolling Text) -->
     <section id="bio-preview" style="
       background-color: #000;
       color: white;
       padding: 8rem 0; 
       display: grid;
       grid-template-columns: 1fr 1fr;
-      min-height: 100vh; /* Ensures space for the effect */
+      min-height: 100vh;
     ">
       
-      <!-- LEFT: Sticky Image (Stays in place as right scrolls) -->
+      <!-- LEFT: Sticky Image -->
       <div style="
         position: sticky;
         top: 0;
@@ -209,7 +231,6 @@ import Base from '../layouts/Base.astro';
         background-position: center;
         overflow: hidden;
       ">
-        <!-- Optional: Subtle gradient to match the vibe if image is bright -->
         <div style="
            position: absolute; 
            inset: 0; 
@@ -217,19 +238,18 @@ import Base from '../layouts/Base.astro';
         "></div>
       </div>
 
-      <!-- RIGHT: Scrollable Bio Text -->
+      <!-- RIGHT: Bio Text -->
       <div style="
         padding: 0 4rem;
         display: flex;
         flex-direction: column;
-        justify-content: center; /* Vertically centers if content is short */
+        justify-content: center;
         min-height: 100vh;
         box-sizing: border-box;
       ">
-        <!-- The "Big" Headline -->
         <h2 style="
           font-family: var(--font-serif);
-          font-size: 3rem;
+          font-size: 2.5rem; /* Reduced size */
           line-height: 1.2;
           font-weight: 400;
           color: #fff;
@@ -238,7 +258,6 @@ import Base from '../layouts/Base.astro';
           Baritone Emilio Vasquez is quickly establishing himself as a versatile and engaging performer.
         </h2>
 
-        <!-- The Body Text -->
         <div style="
           font-family: var(--font-sans);
           color: #ccc;
@@ -247,23 +266,10 @@ import Base from '../layouts/Base.astro';
           max-width: 600px;
           width: 100%;
         ">
-          <p style="margin-bottom: 1.5rem;">
+          <p style="margin-bottom: 3rem;">
             Currently a Master’s candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten’s <em>A Midsummer Night’s Dream</em>, and in 2025 as Count Almaviva in <em>Le nozze di Figaro</em> and Pangloss in <em>Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy’s <em>Pelleas et Melisande</em> at the Curtis Institute.
           </p>
 
-          <p style="margin-bottom: 1.5rem;">
-            In the winter of 2026, he is slated as the bass soloist of Handel’s <em>Messiah</em> with the Wichita Symphony. Most recently, he has appeared in performance with the Georg Solti Academy, as a soloist in concert with Curtis Symphony Orchestra and Yannick Nézet-Séguin performing selections of <em>Des Knaben Wunderhorn</em>, and as a soloist in concert with the Cleveland Youth Orchestra in Severance Hall. 
-          </p>
-
-          <p style="margin-bottom: 1.5rem;">
-            In the summer of 2025, he returned to the Opera Theatre of Saint Louis for his second year as a Gerdine Young Artist, covering the role of Dr. Malatesta in <em>Don Pasquale</em>, and also joined the Ravinia Festival as a Steans Vocal Fellow.
-          </p>
-
-          <p style="margin-bottom: 3rem;">
-            A recent graduate of the University of Cincinnati College-Conservatory of Music, Emilio’s stage credits there include Count Almaviva (<em>Le nozze di Figaro</em>), Aeneas (<em>Dido and Aeneas</em>), Jupiter (<em>Orpheus in the Underworld</em>), and Marco (<em>Gianni Schicchi</em>).
-          </p>
-
-          <!-- The Link -->
           <a href="/bio" style="
             display: inline-block;
             padding: 1rem 2.5rem;
@@ -289,7 +295,6 @@ import Base from '../layouts/Base.astro';
 
   <!-- JAVASCRIPT -->
   <script>
-    // --- DATA ---
     const quotes = [
       { text: "Powerfully malevolent... He oozed charm from every pore... and sang beautifully.", author: "Michael Caruso, Chestnut Hill Local" },
       { text: "Remarkably clear and expressive. He is a fine actor as well as vocalist, with a gift for subtle comedy.", author: "Linda Holt, Broad Street Review" },
@@ -297,7 +302,6 @@ import Base from '../layouts/Base.astro';
       { text: "A firm, well-carried line, warm at the center... rising easily over chorus and orchestra.", author: "Kevin McLaughlin, ClevelandClassical.com" }
     ];
 
-    // --- LOGIC: QUOTES ---
     const quoteContainer = document.getElementById('quote-container');
     const textEl = document.getElementById('quote-text');
     const authorEl = document.getElementById('quote-author');
@@ -336,12 +340,10 @@ import Base from '../layouts/Base.astro';
       setInterval(rotateQuote, 10000);
     }
 
-    // --- LOGIC: NAVIGATION FADE ---
     const nav = document.getElementById('floating-nav');
     const scrollIndicator = document.getElementById('scroll-indicator');
     
     const handleScroll = () => {
-      // Nav Logic
       if (nav) {
         if (window.scrollY > 10) {
           nav.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
@@ -353,8 +355,6 @@ import Base from '../layouts/Base.astro';
           nav.style.paddingBottom = '2rem';
         }
       }
-
-      // Scroll Indicator Logic (Fade out)
       if (scrollIndicator) {
         if (window.scrollY > 50) {
           scrollIndicator.style.opacity = '0';
@@ -369,7 +369,6 @@ import Base from '../layouts/Base.astro';
     window.addEventListener('scroll', handleScroll);
     handleScroll();
 
-    // Click to scroll
     if (scrollIndicator) {
       scrollIndicator.addEventListener('click', () => {
         const target = document.querySelector('#bio-preview');
@@ -378,7 +377,6 @@ import Base from '../layouts/Base.astro';
     }
   </script>
 
-  <!-- CSS Animations -->
   <style>
     @keyframes scroll-bounce {
       0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
@@ -386,15 +384,14 @@ import Base from '../layouts/Base.astro';
       60% { transform: translateY(-3px); }
     }
 
-    /* Responsive Handling for the Bio Section */
     @media (max-width: 768px) {
       #bio-preview {
         grid-template-columns: 1fr !important;
         min-height: auto !important;
       }
       #bio-preview > div:first-child {
-        height: 50vh !important; /* Make image shorter on mobile */
-        position: relative !important; /* Remove sticky on mobile for simpler scroll */
+        height: 50vh !important;
+        position: relative !important;
       }
       #bio-preview > div:last-child {
         padding: 4rem 2rem !important;
