@@ -1,25 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-
-// Data for rotating quotes
-const quotes = [
-  {
-    text: "Powerfully malevolent... He oozed charm from every pore... and sang beautifully.",
-    author: "Michael Caruso, Chestnut Hill Local"
-  },
-  {
-    text: "Remarkably clear and expressive. He is a fine actor as well as vocalist, with a gift for subtle comedy.",
-    author: "Linda Holt, Broad Street Review"
-  },
-  {
-    text: "A commanding Pangloss—and how nice to hear this role truly sung.",
-    author: "David Fox, Parterre Box"
-  },
-  {
-    text: "A firm, well-carried line, warm at the center... rising easily over chorus and orchestra.",
-    author: "Kevin McLaughlin, ClevelandClassical.com"
-  }
-];
 ---
 
 <Base title="Home" hideHeader hideFooter>
@@ -101,7 +81,7 @@ const quotes = [
       <!-- Spacer to push quotes to bottom -->
       <div style="flex-grow: 1;"></div>
 
-      <!-- BOTTOM: Rotating Quotes -->
+      <!-- BOTTOM: Rotating Quotes & Scroll Indicator -->
       <div id="quote-wrapper" style="
         width: 100%;
         height: 120px;
@@ -112,7 +92,9 @@ const quotes = [
         padding-left: 4rem;
         padding-right: 4rem;
         box-sizing: border-box;
+        position: relative;
       ">
+        <!-- The Quote Text -->
         <div id="quote-container" style="
           text-align: center;
           max-width: 800px;
@@ -137,6 +119,33 @@ const quotes = [
             letter-spacing: 1px;
           "></span>
         </div>
+
+        <!-- NEW: Scroll Indicator (Bottom Right) -->
+        <div id="scroll-indicator" style="
+          position: absolute;
+          right: 4rem; /* Matches container padding */
+          bottom: 2.5rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          cursor: pointer;
+          opacity: 0.6;
+          transition: opacity 0.3s ease;
+        ">
+          <span style="
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+          ">Scroll</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: scroll-bounce 2s infinite;">
+            <path d="M5 9l7 7L19 9"/>
+          </svg>
+        </div>
       </div>
 
     </div>
@@ -148,6 +157,7 @@ const quotes = [
     z-index: 100;
     margin-top: 100vh;
   ">
+    
     <!-- SCHEDULE SECTION -->
     <section style="
       background-color: #000;
@@ -178,11 +188,108 @@ const quotes = [
         <a href="/contact" style="color: #ccc; text-decoration: none; border-bottom: 1px solid #555;">Inquiries & Booking</a>
       </p>
     </section>
+
+    <!-- NEW: SHORT BIO SECTION (Sticky Image + Scrolling Text) -->
+    <section id="bio-preview" style="
+      background-color: #000;
+      color: white;
+      padding: 8rem 0; 
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh; /* Ensures space for the effect */
+    ">
+      
+      <!-- LEFT: Sticky Image (Stays in place as right scrolls) -->
+      <div style="
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        background-image: url('/images/bio-photo.jpg');
+        background-size: cover;
+        background-position: center;
+        overflow: hidden;
+      ">
+        <!-- Optional: Subtle gradient to match the vibe if image is bright -->
+        <div style="
+           position: absolute; 
+           inset: 0; 
+           background: linear-gradient(to right, rgba(0,0,0,0) 80%, #000 100%);
+        "></div>
+      </div>
+
+      <!-- RIGHT: Scrollable Bio Text -->
+      <div style="
+        padding: 0 4rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center; /* Vertically centers if content is short */
+        min-height: 100vh;
+        box-sizing: border-box;
+      ">
+        <!-- The "Big" Headline -->
+        <h2 style="
+          font-family: var(--font-serif);
+          font-size: 3rem;
+          line-height: 1.2;
+          font-weight: 400;
+          color: #fff;
+          margin-bottom: 2rem;
+        ">
+          Baritone Emilio Vasquez is quickly establishing himself as a versatile and engaging performer.
+        </h2>
+
+        <!-- The Body Text -->
+        <div style="
+          font-family: var(--font-sans);
+          color: #ccc;
+          line-height: 1.8;
+          font-size: 1.1rem;
+          max-width: 600px;
+          width: 100%;
+        ">
+          <p style="margin-bottom: 1.5rem;">
+            Currently a Master’s candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten’s <em>A Midsummer Night’s Dream</em>, and in 2025 as Count Almaviva in <em>Le nozze di Figaro</em> and Pangloss in <em>Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy’s <em>Pelleas et Melisande</em> at the Curtis Institute.
+          </p>
+
+          <p style="margin-bottom: 1.5rem;">
+            In the winter of 2026, he is slated as the bass soloist of Handel’s <em>Messiah</em> with the Wichita Symphony. Most recently, he has appeared in performance with the Georg Solti Academy, as a soloist in concert with Curtis Symphony Orchestra and Yannick Nézet-Séguin performing selections of <em>Des Knaben Wunderhorn</em>, and as a soloist in concert with the Cleveland Youth Orchestra in Severance Hall. 
+          </p>
+
+          <p style="margin-bottom: 1.5rem;">
+            In the summer of 2025, he returned to the Opera Theatre of Saint Louis for his second year as a Gerdine Young Artist, covering the role of Dr. Malatesta in <em>Don Pasquale</em>, and also joined the Ravinia Festival as a Steans Vocal Fellow.
+          </p>
+
+          <p style="margin-bottom: 3rem;">
+            A recent graduate of the University of Cincinnati College-Conservatory of Music, Emilio’s stage credits there include Count Almaviva (<em>Le nozze di Figaro</em>), Aeneas (<em>Dido and Aeneas</em>), Jupiter (<em>Orpheus in the Underworld</em>), and Marco (<em>Gianni Schicchi</em>).
+          </p>
+
+          <!-- The Link -->
+          <a href="/bio" style="
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid white;
+            color: white;
+            background: transparent;
+            font-family: var(--font-sans);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            width: fit-content;
+          ">
+            Read More
+          </a>
+        </div>
+      </div>
+    </section>
+
   </div>
 
-  <!-- JavaScript for Rotating Quotes & Nav Fade -->
+  <!-- JAVASCRIPT -->
   <script>
-    // --- QUOTE LOGIC ---
+    // --- DATA ---
     const quotes = [
       { text: "Powerfully malevolent... He oozed charm from every pore... and sang beautifully.", author: "Michael Caruso, Chestnut Hill Local" },
       { text: "Remarkably clear and expressive. He is a fine actor as well as vocalist, with a gift for subtle comedy.", author: "Linda Holt, Broad Street Review" },
@@ -190,6 +297,7 @@ const quotes = [
       { text: "A firm, well-carried line, warm at the center... rising easily over chorus and orchestra.", author: "Kevin McLaughlin, ClevelandClassical.com" }
     ];
 
+    // --- LOGIC: QUOTES ---
     const quoteContainer = document.getElementById('quote-container');
     const textEl = document.getElementById('quote-text');
     const authorEl = document.getElementById('quote-author');
@@ -228,25 +336,74 @@ const quotes = [
       setInterval(rotateQuote, 10000);
     }
 
-    // --- NAVIGATION FADE LOGIC ---
+    // --- LOGIC: NAVIGATION FADE ---
     const nav = document.getElementById('floating-nav');
+    const scrollIndicator = document.getElementById('scroll-indicator');
     
     const handleScroll = () => {
-      if (!nav) return;
-      if (window.scrollY > 10) {
-        nav.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
-        nav.style.paddingTop = '1rem';
-        nav.style.paddingBottom = '1rem';
-      } else {
-        nav.style.backgroundColor = 'transparent';
-        nav.style.paddingTop = '2rem';
-        nav.style.paddingBottom = '2rem';
+      // Nav Logic
+      if (nav) {
+        if (window.scrollY > 10) {
+          nav.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+          nav.style.paddingTop = '1rem';
+          nav.style.paddingBottom = '1rem';
+        } else {
+          nav.style.backgroundColor = 'transparent';
+          nav.style.paddingTop = '2rem';
+          nav.style.paddingBottom = '2rem';
+        }
+      }
+
+      // Scroll Indicator Logic (Fade out)
+      if (scrollIndicator) {
+        if (window.scrollY > 50) {
+          scrollIndicator.style.opacity = '0';
+          scrollIndicator.style.pointerEvents = 'none';
+        } else {
+          scrollIndicator.style.opacity = '0.6';
+          scrollIndicator.style.pointerEvents = 'auto';
+        }
       }
     };
 
     window.addEventListener('scroll', handleScroll);
     handleScroll();
+
+    // Click to scroll
+    if (scrollIndicator) {
+      scrollIndicator.addEventListener('click', () => {
+        const target = document.querySelector('#bio-preview');
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
   </script>
 
-</Base>
+  <!-- CSS Animations -->
+  <style>
+    @keyframes scroll-bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+      60% { transform: translateY(-3px); }
+    }
 
+    /* Responsive Handling for the Bio Section */
+    @media (max-width: 768px) {
+      #bio-preview {
+        grid-template-columns: 1fr !important;
+        min-height: auto !important;
+      }
+      #bio-preview > div:first-child {
+        height: 50vh !important; /* Make image shorter on mobile */
+        position: relative !important; /* Remove sticky on mobile for simpler scroll */
+      }
+      #bio-preview > div:last-child {
+        padding: 4rem 2rem !important;
+        min-height: auto !important;
+      }
+      h2 {
+        font-size: 2rem !important;
+      }
+    }
+  </style>
+
+</Base>
