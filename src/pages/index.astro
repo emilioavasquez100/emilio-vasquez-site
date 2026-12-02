@@ -33,10 +33,10 @@ import Base from '../layouts/Base.astro';
       box-sizing: border-box;
     ">
       
-      <!-- NAME & TITLE (Nav is moved to scrollable layer) -->
+      <!-- NAME & TITLE -->
       <div style="
         align-self: flex-start;
-        margin-top: 6rem; /* Pushed down to allow room for sticky nav appearing */
+        margin-top: 6rem; 
         margin-left: 4rem;
         margin-right: 4rem;
         display: flex;
@@ -117,7 +117,7 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- 2. SCROLLABLE CONTENT (Contains Sticky Nav) -->
+  <!-- 2. SCROLLABLE CONTENT -->
   <div id="main-content" style="
     position: relative;
     z-index: 100;
@@ -129,7 +129,7 @@ import Base from '../layouts/Base.astro';
     <nav id="floating-nav" style="
       position: sticky;
       top: 0;
-      z-index: 200; /* Must be above content */
+      z-index: 200;
       display: flex;
       justify-content: center;
       gap: 2.5rem;
@@ -214,23 +214,15 @@ import Base from '../layouts/Base.astro';
       grid-template-columns: 1fr 1fr;
       min-height: 100vh;
     ">
-      <div style="
+      <div class="bio-image-container" style="
         position: sticky;
-        top: 0; /* Sticks to the nav? No, nav is sticky too. 
-                  Actually, standard behavior: Nav sticks to top of container. 
-                  This sticks to top of container. 
-                  This might overlap nav. 
-                  Let's make it stick slightly lower or just relative. 
-                  Standard "Nadine" style usually has the image start under the nav. 
-                  Since Nav is sticky, this will sit behind it if not careful. 
-                  Let's add top: 4rem (approx nav height) to be safe? 
-                  Or just leave it, z-index of nav is higher. */
-        top: 0; 
+        top: 0;
         height: 100vh;
         background-image: url('/images/bio-photo.jpg');
         background-size: cover;
         background-position: center;
         overflow: hidden;
+        background-color: #111;
       ">
         <div style="
            position: absolute; 
@@ -299,31 +291,30 @@ import Base from '../layouts/Base.astro';
     ">
       <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 3rem; font-weight: 400;">Gallery</h2>
 
-      <div style="
+      <div class="gallery-grid" style="
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
         max-width: 1200px;
         margin: 0 auto;
       ">
-        <!-- 6 Images -->
         <a href="/gallery" style="position: relative; overflow: hidden; display: block; aspect-ratio: 1/1;">
-          <img src="/images/gallery-1.jpg" alt="Gallery 1" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
+          <img src="/images/gallery-1.jpg" alt="Gallery 1" class="gallery-img" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
         </a>
         <a href="/gallery" style="position: relative; overflow: hidden; display: block; aspect-ratio: 1/1;">
-          <img src="/images/gallery-2.jpg" alt="Gallery 2" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
+          <img src="/images/gallery-2.jpg" alt="Gallery 2" class="gallery-img" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
         </a>
         <a href="/gallery" style="position: relative; overflow: hidden; display: block; aspect-ratio: 1/1;">
-          <img src="/images/gallery-3.jpg" alt="Gallery 3" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
+          <img src="/images/gallery-3.jpg" alt="Gallery 3" class="gallery-img" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
         </a>
         <a href="/gallery" style="position: relative; overflow: hidden; display: block; aspect-ratio: 1/1;">
-          <img src="/images/gallery-4.jpg" alt="Gallery 4" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
+          <img src="/images/gallery-4.jpg" alt="Gallery 4" class="gallery-img" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
         </a>
         <a href="/gallery" style="position: relative; overflow: hidden; display: block; aspect-ratio: 1/1;">
-          <img src="/images/gallery-5.jpg" alt="Gallery 5" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
+          <img src="/images/gallery-5.jpg" alt="Gallery 5" class="gallery-img" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
         </a>
         <a href="/gallery" style="position: relative; overflow: hidden; display: block; aspect-ratio: 1/1;">
-          <img src="/images/gallery-6.jpg" alt="Gallery 6" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
+          <img src="/images/gallery-6.jpg" alt="Gallery 6" class="gallery-img" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" />
         </a>
       </div>
 
@@ -347,7 +338,7 @@ import Base from '../layouts/Base.astro';
 
     <!-- NEW: CUSTOM FOOTER -->
     <footer style="
-      background-color: #000; /* Explicitly black */
+      background-color: #000;
       border-top: 1px solid #222;
       padding: 4rem;
       display: flex;
@@ -359,7 +350,6 @@ import Base from '../layouts/Base.astro';
       <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0; color: white;">Emilio Vasquez</h3>
       
       <div style="display: flex; gap: 1.5rem;">
-        <!-- Instagram -->
         <a href="#" style="color: #888; transition: color 0.3s;" aria-label="Instagram">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
@@ -367,7 +357,6 @@ import Base from '../layouts/Base.astro';
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
         </a>
-        <!-- YouTube -->
         <a href="#" style="color: #888; transition: color 0.3s;" aria-label="YouTube">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
@@ -425,15 +414,13 @@ import Base from '../layouts/Base.astro';
       setInterval(rotateQuote, 10000);
     }
 
-    // STICKY NAV LOGIC
     const nav = document.getElementById('floating-nav');
     const scrollIndicator = document.getElementById('scroll-indicator');
     
     const handleScroll = () => {
       if (nav) {
-        // We check if we have scrolled past the hero
         if (window.scrollY > 100) {
-          nav.style.backgroundColor = 'rgba(0, 0, 0, 0.9)'; // Slightly more opaque to hide content behind
+          nav.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
           nav.style.paddingTop = '1rem';
           nav.style.paddingBottom = '1rem';
           nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
@@ -466,9 +453,8 @@ import Base from '../layouts/Base.astro';
       });
     }
     
-    // Gallery Hover Zoom
-    const galleryLinks = document.querySelectorAll('section a[href="/gallery"] img');
-    galleryLinks.forEach(img => {
+    const galleryImgs = document.querySelectorAll('.gallery-img');
+    galleryImgs.forEach(img => {
       img.addEventListener('mouseenter', () => img.style.transform = 'scale(1.1)');
       img.addEventListener('mouseleave', () => img.style.transform = 'scale(1)');
     });
@@ -481,31 +467,31 @@ import Base from '../layouts/Base.astro';
       60% { transform: translateY(-3px); }
     }
 
-    /* Footer Icon Hover */
-    footer a:hover {
-      color: white !important;
-    }
-
+    /* Gallery Grid Responsive */
     @media (max-width: 768px) {
-      #bio-preview {
-        grid-template-columns: 1fr !important;
-        min-height: auto !important;
-      }
-      #bio-preview > div:first-child {
-        height: 50vh !important;
-        position: relative !important;
-      }
-      #bio-preview > div:last-child {
-        padding: 4rem 2rem !important;
-        min-height: auto !important;
-      }
-      h2 {
-        font-size: 2rem !important;
-      }
-      /* Gallery Grid Mobile */
-      section[style*="grid-template-columns: repeat(3, 1fr)"] {
+      .gallery-grid {
         grid-template-columns: repeat(2, 1fr) !important;
       }
+      #bio-preview {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .bio-image-container {
+        height: 50vh;
+        position: relative;
+      }
+      #bio-preview > div:last-child {
+        padding: 4rem 2rem;
+        min-height: auto;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+    }
+    
+    /* Footer Icon Hover */
+    footer a:hover {
+      color: white;
     }
   </style>
 
