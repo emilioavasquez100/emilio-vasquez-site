@@ -160,7 +160,7 @@ import Base from '../layouts/Base.astro';
   <!-- 2. SCROLLABLE CONTENT -->
   <div id="main-content" style="
     position: relative;
-    z-index: 1; /* Lowered so Nav (9999) stays on top */
+    z-index: 1; /* LOW Z-INDEX: This is the key fix */
     margin-top: 100vh;
     background-color: #000;
   ">
@@ -474,9 +474,9 @@ import Base from '../layouts/Base.astro';
            // Make it Fixed to stay on screen
            navWrapper.style.position = 'fixed'; 
            navWrapper.style.top = '0';
-           navWrapper.style.left = '0'; // Ensure it spans full width
+           navWrapper.style.left = '0'; // Ensure full width
            navWrapper.style.width = '100%';
-           navWrapper.style.zIndex = '9999'; /* CRITICAL: Must be higher than main content */
+           navWrapper.style.zIndex = '9999'; /* MAX Z-INDEX */
            
            // Add a Spacer to prevent content hiding
            if (!navWrapper.nextElementSibling || navWrapper.nextElementSibling.id !== 'nav-spacer') {
@@ -495,7 +495,7 @@ import Base from '../layouts/Base.astro';
            navWrapper.style.top = '0';
            navWrapper.style.left = '0';
            navWrapper.style.width = '100%';
-           navWrapper.style.zIndex = '100';
+           navWrapper.style.zIndex = '100'; /* Default for Hero */
 
            // Remove Spacer if we are back at top
            const spacer = document.getElementById('nav-spacer');
