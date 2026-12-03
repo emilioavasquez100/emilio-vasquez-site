@@ -19,7 +19,7 @@ import Footer from '../components/Footer.astro';
     <div style="
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%), url('/images/hero2.jpg');
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.85) 100%), url('/images/hero2.jpg');
       background-size: cover;
       background-position: center;
       z-index: 1;
@@ -33,16 +33,16 @@ import Footer from '../components/Footer.astro';
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      padding: 0 4rem 4rem 4rem; 
+      padding: 0 4rem 3rem 4rem;
       justify-content: space-between;
     ">
-      
+
       <!-- TOP AREA: NAME & TITLE -->
       <div style="
         width: 100%;
         display: flex;
         flex-direction: column;
-        padding-top: 8rem; 
+        padding-top: 7rem;
       ">
         <div style="
           align-self: flex-start;
@@ -57,16 +57,15 @@ import Footer from '../components/Footer.astro';
       <!-- FLEX SPACER -->
       <div style="flex-grow: 1;"></div>
 
-      <!-- BOTTOM AREA: SCROLL INDICATOR + QUOTES -->
+      <!-- BOTTOM AREA: SCROLL + QUOTE -->
       <div style="
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        position: relative; /* Needed for absolute scroll on desktop */
+        position: relative;
       ">
-        
-        <!-- Scroll Indicator -->
+
         <div id="scroll-indicator" style="
           display: flex;
           flex-direction: column;
@@ -76,7 +75,6 @@ import Footer from '../components/Footer.astro';
           opacity: 0.6;
           transition: opacity 0.3s ease;
           margin-bottom: 1.5rem;
-          position: static; /* Mobile: In Flow */
         ">
           <span style="
             font-family: var(--font-sans);
@@ -92,7 +90,6 @@ import Footer from '../components/Footer.astro';
           </svg>
         </div>
 
-        <!-- Quote -->
         <div id="quote-container" style="
           text-align: center;
           max-width: 800px;
@@ -129,7 +126,7 @@ import Footer from '../components/Footer.astro';
     z-index: 10;
     margin-top: 100vh;
   ">
-    
+
     <!-- NAVIGATION -->
     <div id="nav-wrapper" style="
       position: fixed;
@@ -143,7 +140,7 @@ import Footer from '../components/Footer.astro';
         justify-content: center;
         gap: 2.5rem;
         padding: 2rem 4rem;
-        margin-left: -4rem; 
+        margin-left: -4rem;
         margin-right: -4rem;
         background-color: transparent;
         transition: all 0.5s ease;
@@ -153,7 +150,7 @@ import Footer from '../components/Footer.astro';
         letter-spacing: 1.5px;
         width: calc(100% + 8rem);
         box-sizing: border-box;
-        pointer-events: none; 
+        pointer-events: none;
       ">
         <a href="/bio" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Bio</a>
         <a href="/schedule" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Schedule</a>
@@ -163,14 +160,14 @@ import Footer from '../components/Footer.astro';
       </nav>
     </div>
 
-    <!-- THE ACTUAL PAGES CONTENT -->
+    <!-- PAGE CONTENT -->
     <div id="main-content" style="
       position: relative;
       z-index: 1;
       background-color: #000;
     ">
 
-      <!-- SCHEDULE SECTION (Preview) -->
+      <!-- SCHEDULE PREVIEW -->
       <section style="
         color: white;
         text-align: center;
@@ -189,7 +186,6 @@ import Footer from '../components/Footer.astro';
           margin-left: auto;
           margin-right: auto;
         ">
-          <!-- Item 1: Messiah -->
           <div style="
             flex: 1;
             border-left: 2px solid #555;
@@ -204,7 +200,6 @@ import Footer from '../components/Footer.astro';
             <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Sun, Dec 6, 2025 · 3:00 PM</span>
           </div>
 
-          <!-- Item 2: Pelleas (Combined for preview) -->
           <div style="
             flex: 1;
             border-left: 2px solid #555;
@@ -216,7 +211,6 @@ import Footer from '../components/Footer.astro';
           ">
             <span style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Debussy's <em>Pelleas et Melisande</em></span>
             <span style="font-family: var(--font-sans); font-size: 0.9rem; color: #aaa;">Curtis Institute · Title Role</span>
-            
             <div style="display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.5rem;">
                <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Apr 30, 2027 · 7:00 PM</span>
                <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">May 2, 2027 · 2:00 PM</span>
@@ -241,7 +235,7 @@ import Footer from '../components/Footer.astro';
         </a>
       </section>
 
-      <!-- SHORT BIO SECTION -->
+      <!-- SHORT BIO PREVIEW -->
       <section id="bio-preview" style="
         color: white;
         display: grid;
@@ -253,15 +247,15 @@ import Footer from '../components/Footer.astro';
           top: 0;
           height: 100vh;
           align-self: start;
-          background-image: url('/images/bio-photo.jpg');
+          background-image: url('/images/bio-standing.jpg');
           background-size: cover;
           background-position: center;
           overflow: hidden;
           background-color: #111;
         ">
           <div style="
-             position: absolute; 
-             inset: 0; 
+             position: absolute;
+             inset: 0;
              background: linear-gradient(to right, rgba(0,0,0,0) 80%, #000 100%);
           "></div>
         </div>
@@ -294,7 +288,7 @@ import Footer from '../components/Footer.astro';
             width: 100%;
           ">
             <p style="margin-bottom: 3rem;">
-              Currently a Master’s candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten’s <em>A Midsummer Night’s Dream</em>, and in 2025 as Count Almaviva in <em>Le nozze di Figaro</em> and Pangloss in <em>Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy’s <em>Pelleas et Melisande</em> at the Curtis Institute.
+              Currently a Master's candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten's <em>A Midsummer Night's Dream</em>, and in 2025 as Count Almaviva in <em>Le nozze di Figaro</em> and Pangloss in <em>Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy's <em>Pelleas et Melisande</em> at the Curtis Institute.
             </p>
 
             <a href="/bio" style="
@@ -374,7 +368,7 @@ import Footer from '../components/Footer.astro';
     </div>
   </div>
 
-  <!-- Shared Footer -->
+  <!-- SHARED FOOTER -->
   <Footer />
 
   <!-- JAVASCRIPT -->
@@ -395,17 +389,13 @@ import Footer from '../components/Footer.astro';
       if (!quoteContainer) return;
       quoteContainer.style.opacity = '0';
       quoteContainer.style.transform = 'translateY(-20px)';
-
       setTimeout(() => {
         currentIndex = (currentIndex + 1) % quotes.length;
         textEl.textContent = `"${quotes[currentIndex].text}"`;
         authorEl.textContent = `— ${quotes[currentIndex].author}`;
-
         quoteContainer.style.transition = 'none';
         quoteContainer.style.transform = 'translateY(20px)';
-        
-        void quoteContainer.offsetWidth; 
-
+        void quoteContainer.offsetWidth;
         quoteContainer.style.transition = 'opacity 1s ease, transform 1s ease';
         quoteContainer.style.opacity = '1';
         quoteContainer.style.transform = 'translateY(0)';
@@ -415,16 +405,14 @@ import Footer from '../components/Footer.astro';
     if (quoteContainer && textEl && authorEl) {
       textEl.textContent = `"${quotes[0].text}"`;
       authorEl.textContent = `— ${quotes[0].author}`;
-      
       setTimeout(() => {
         quoteContainer.style.opacity = '1';
         quoteContainer.style.transform = 'translateY(0)';
       }, 100);
-
       setInterval(rotateQuote, 10000);
     }
 
-    // NAV & SCROLL LOGIC
+    // NAV SCROLL
     const nav = document.getElementById('floating-nav');
     const navWrapper = document.getElementById('nav-wrapper');
     const scrollIndicator = document.getElementById('scroll-indicator');
@@ -432,23 +420,21 @@ import Footer from '../components/Footer.astro';
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
-
       if (nav && navWrapper) {
         if (scrollY > heroHeight) {
            nav.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
            nav.style.paddingTop = '1.5rem';
            nav.style.paddingBottom = '1.5rem';
            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
-           nav.style.pointerEvents = 'auto'; 
+           nav.style.pointerEvents = 'auto';
         } else {
            nav.style.backgroundColor = 'transparent';
            nav.style.paddingTop = '2rem';
            nav.style.paddingBottom = '2rem';
            nav.style.boxShadow = 'none';
-           nav.style.pointerEvents = 'none'; 
+           nav.style.pointerEvents = 'none';
         }
       }
-
       if (scrollIndicator) {
         if (scrollY > 50) {
           scrollIndicator.style.opacity = '0';
@@ -469,7 +455,7 @@ import Footer from '../components/Footer.astro';
         if (target) target.scrollIntoView({ behavior: 'smooth' });
       });
     }
-    
+
     const galleryImgs = document.querySelectorAll('.gallery-img');
     galleryImgs.forEach(img => {
       img.addEventListener('mouseenter', () => img.style.transform = 'scale(1.1)');
@@ -484,39 +470,34 @@ import Footer from '../components/Footer.astro';
       60% { transform: translateY(-3px); }
     }
 
-    /* --- MOBILE & TABLET RESPONSIVE STYLES --- */
+    /* ===== MOBILE ===== */
     @media (max-width: 768px) {
-      
-      /* NAVIGATION: Fix Overflow */
       #floating-nav {
-        gap: 1.2rem !important;
-        font-size: 0.75rem !important;
-        padding: 1.5rem 1rem !important;
-        width: calc(100% + 2rem) !important;
+        gap: 1rem !important;
+        font-size: 0.7rem !important;
+        padding: 1.25rem 0.75rem !important;
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
       }
-      .nav-link-mobile-hide {
-        display: none !important;
-      }
+      .nav-link-mobile-hide { display: none !important; }
 
-      /* HERO: Adjustments */
       .hero-section > div:last-child {
-        padding: 0 1.5rem 2rem 1.5rem !important;
+        padding: 0 1.25rem 2rem 1.25rem !important;
       }
-      h1 {
-        font-size: 3rem !important;
-      }
-      #quote-text {
-        font-size: 1.3rem !important;
-      }
-      
-      /* Mobile Specific: Make Scroll Indicator Static (Stacked above quote) */
+      h1 { font-size: 2.5rem !important; letter-spacing: 1px !important; }
+      h1 + p { font-size: 0.9rem !important; letter-spacing: 3px !important; }
+      #quote-text { font-size: 1.1rem !important; }
+      #quote-author { font-size: 0.75rem !important; }
+
       #scroll-indicator {
         position: static !important;
+        right: auto !important;
+        bottom: auto !important;
         transform: none !important;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
       }
 
-      /* SCHEDULE PREVIEW */
       .schedule-grid {
         flex-direction: column !important;
         gap: 2rem !important;
@@ -528,9 +509,9 @@ import Footer from '../components/Footer.astro';
         padding-left: 0;
         padding-top: 1.5rem;
         width: 100%;
+        max-width: 100%;
       }
 
-      /* BIO PREVIEW */
       #bio-preview {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -540,31 +521,34 @@ import Footer from '../components/Footer.astro';
         position: relative;
         align-self: auto;
       }
-      .bio-image-container > div {
-        background: none !important;
-      }
+      .bio-image-container > div { background: none !important; }
       .bio-text-container {
-        padding: 3rem 1.5rem !important;
+        padding: 2.5rem 1.25rem !important;
         min-height: auto;
       }
+      .bio-text-container h2 { font-size: 1.6rem !important; }
 
-      /* GALLERY */
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 1rem;
+        gap: 0.75rem;
       }
+
+      section { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
     }
 
-    /* Desktop Specific: Make Scroll Indicator Absolute (Float) */
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+      #floating-nav { gap: 0.75rem !important; font-size: 0.65rem !important; }
+      .nav-link:nth-child(4) { display: none !important; }
+    }
+
+    /* ===== DESKTOP: scroll indicator floats bottom-right of quote area ===== */
     @media (min-width: 769px) {
       #scroll-indicator {
         position: absolute !important;
-        bottom: -2rem;
+        bottom: 0;
         right: 0;
         margin-bottom: 0;
-      }
-      #quote-container {
-        position: relative;
       }
     }
   </style>

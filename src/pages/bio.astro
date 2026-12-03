@@ -3,26 +3,24 @@ import Base from '../layouts/Base.astro';
 import Footer from '../components/Footer.astro';
 ---
 
-<Base title="Bio">
-  
-  <!-- Bio Hero / Intro -->
+<Base title="Bio" hideFooter>
+
+  <!-- BIO HERO with fixed background -->
   <section style="
     position: relative;
-    min-height: 60vh;
+    height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     background-color: #000;
     overflow: hidden;
-    margin-top: 0;
   ">
-    <!-- Subtle background image (blurred/darkened headshot) -->
     <div style="
       position: absolute;
       inset: 0;
-      background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('/images/bio-bg.jpg');
+      background-image: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.85)), url('/images/bio-bg.jpg');
       background-size: cover;
-      background-position: center;
+      background-position: center 40%;
       z-index: 1;
     "></div>
 
@@ -33,46 +31,42 @@ import Footer from '../components/Footer.astro';
       padding: 4rem 2rem;
     ">
       <h1 style="font-family: var(--font-serif); font-size: 4rem; color: white; margin: 0 0 1rem 0; letter-spacing: 2px;">Biography</h1>
-      <p style="font-family: var(--font-sans); font-size: 1.2rem; color: #ccc; letter-spacing: 2px; text-transform: uppercase;">Emilio Vasquez</p>
+      <p style="font-family: var(--font-sans); font-size: 1.2rem; color: #ccc; letter-spacing: 3px; text-transform: uppercase;">Emilio Vasquez</p>
     </div>
   </section>
 
-  <!-- Main Bio Content -->
+  <!-- Main Bio Content (spaced below the 100vh hero) -->
   <section style="
     background-color: #000;
     color: white;
-    padding: 4rem 2rem;
-    min-height: 100vh;
+    padding: 5rem 2rem;
+    margin-top: 0;
   ">
-    
-    <div style="
+
+    <div class="bio-grid" style="
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr 1.2fr;
       gap: 4rem;
-    " class="bio-grid">
-      
-      <!-- Left Column: Image (Sticky on Desktop, Static on Mobile) -->
+    ">
+
+      <!-- LEFT: Image + CV -->
       <div class="bio-img-wrapper" style="
         position: sticky;
-        top: 100px; /* Account for fixed nav */
+        top: 100px;
         height: fit-content;
         align-self: start;
-        order: 2; /* Desktop: Image on Right? No, let's keep left. Actually, user said text above pic on mobile. */
       ">
         <img src="/images/bio-standing.jpg" alt="Emilio Vasquez" style="
           width: 100%;
           max-width: 500px;
+          display: block;
           border-radius: 2px;
           filter: brightness(0.9);
           box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-          display: block;
         " />
-        <div style="
-          margin-top: 1.5rem;
-          text-align: center;
-        ">
+        <div style="margin-top: 1.5rem; text-align: center;">
           <a href="/downloads/cv.pdf" style="
             display: inline-flex;
             align-items: center;
@@ -97,14 +91,13 @@ import Footer from '../components/Footer.astro';
         </div>
       </div>
 
-      <!-- Right Column: Text -->
+      <!-- RIGHT: Text -->
       <div class="bio-text-wrapper" style="
         display: flex;
         flex-direction: column;
         justify-content: center;
-        order: 1; /* Mobile: Text on Top */
       ">
-        
+
         <h2 style="
           font-family: var(--font-serif);
           font-size: 2.2rem;
@@ -116,18 +109,18 @@ import Footer from '../components/Footer.astro';
           Baritone Emilio Vasquez is quickly establishing himself as a versatile and engaging performer in opera and concert repertoire.
         </h2>
 
-        <div class="bio-text" style="
+        <div style="
           font-family: var(--font-sans);
           color: #aaa;
           line-height: 1.8;
-          font-size: 1.1rem;
+          font-size: 1.05rem;
         ">
           <p style="margin-bottom: 1.5rem;">
-            Currently a Master’s candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten’s <em style="color: #fff;">A Midsummer Night’s Dream</em>, and in 2025 as Count Almaviva in <em style="color: #fff;">Le nozze di Figaro</em> and Pangloss in <em style="color: #fff;">Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy’s <em style="color: #fff;">Pelleas et Melisande</em> at the Curtis Institute. In the winter of 2026, he is slated as the bass soloist of Handel’s <em style="color: #fff;">Messiah</em> with the Wichita Symphony.
+            Currently a Master's candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten's <em style="color: #fff;">A Midsummer Night's Dream</em>, and in 2025 as Count Almaviva in <em style="color: #fff;">Le nozze di Figaro</em> and Pangloss in <em style="color: #fff;">Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy's <em style="color: #fff;">Pelleas et Melisande</em> at the Curtis Institute. In the winter of 2026, he is slated as the bass soloist of Handel's <em style="color: #fff;">Messiah</em> with the Wichita Symphony.
           </p>
 
           <p style="margin-bottom: 1.5rem;">
-            Most recently, he has appeared in performance with the Georg Solti Academy, as a soloist in concert with Curtis Symphony Orchestra and Yannick Nézet-Séguin performing selections of <em style="color: #fff;">Des Knaben Wunderhorn</em>, and as a soloist in concert with the Cleveland Youth Orchestra in Severance Hall. 
+            Most recently, he has appeared in performance with the Georg Solti Academy, as a soloist in concert with Curtis Symphony Orchestra and Yannick Nézet-Séguin performing selections of <em style="color: #fff;">Des Knaben Wunderhorn</em>, and as a soloist in concert with the Cleveland Youth Orchestra in Severance Hall.
           </p>
 
           <p style="margin-bottom: 1.5rem;">
@@ -135,7 +128,7 @@ import Footer from '../components/Footer.astro';
           </p>
 
           <p>
-            A recent graduate of the University of Cincinnati College-Conservatory of Music, Emilio’s stage credits there include Count Almaviva (<em style="color: #fff;">Le nozze di Figaro</em>), Aeneas (<em style="color: #fff;">Dido and Aeneas</em>), Jupiter (<em style="color: #fff;">Orpheus in the Underworld</em>), and Marco (<em style="color: #fff;">Gianni Schicchi</em>). He has also performed Schaunard in Puccini’s <em style="color: #fff;">La bohème</em> with ISOFOMorelia.
+            A recent graduate of the University of Cincinnati College-Conservatory of Music, Emilio's stage credits there include Count Almaviva (<em style="color: #fff;">Le nozze di Figaro</em>), Aeneas (<em style="color: #fff;">Dido and Aeneas</em>), Jupiter (<em style="color: #fff;">Orpheus in the Underworld</em>), and Marco (<em style="color: #fff;">Gianni Schicchi</em>). He has also performed Schaunard in Puccini's <em style="color: #fff;">La bohème</em> with ISOFOMorelia.
           </p>
         </div>
 
@@ -143,52 +136,45 @@ import Footer from '../components/Footer.astro';
     </div>
   </section>
 
-  <!-- Shared Footer -->
+  <!-- SHARED FOOTER -->
   <Footer />
 
   <style>
-    /* 
-      Mobile: 
-      - Grid becomes 1 column
-      - Text (order 1) goes to TOP
-      - Image (order 2) goes to BOTTOM
-      - Image is no longer sticky
-    */
+    /* ===== MOBILE: Text above image, image below ===== */
     @media (max-width: 768px) {
       .bio-grid {
         grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-      .bio-img-wrapper {
-        position: relative;
-        top: 0;
-        order: 2;
+        gap: 2.5rem;
       }
       .bio-text-wrapper {
         order: 1;
+      }
+      .bio-img-wrapper {
+        order: 2;
+        position: relative;
+        top: 0;
       }
       .bio-img-wrapper img {
         max-width: 100%;
       }
+      .bio-text-wrapper h2 {
+        font-size: 1.6rem !important;
+      }
+      .bio-text-wrapper div {
+        font-size: 0.95rem !important;
+      }
+      section {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+      }
+      /* Hero text sizing */
+      h1 { font-size: 2.5rem !important; }
+      h1 + p { font-size: 0.9rem !important; }
     }
-    
-    /* Desktop:
-      - Image (order 2? No, let's keep standard LTR reading)
-      - Actually, if we want Text Left, Image Right on desktop:
-      - Text is order 1, Image is order 2. 
-      - Wait, the previous layout had Image Left. 
-      - Let's stick to Image Left, Text Right for desktop to match the "standard" bio look, 
-      - but the user specifically asked for "text above picture" on mobile.
-      - So on Desktop: Image Left (Order 1?), Text Right (Order 2?).
-      - Let's swap orders for desktop to keep Image Left.
-    */
+
     @media (min-width: 769px) {
-      .bio-img-wrapper {
-        order: 1;
-      }
-      .bio-text-wrapper {
-        order: 2;
-      }
+      .bio-img-wrapper { order: 1; }
+      .bio-text-wrapper { order: 2; }
     }
   </style>
 
