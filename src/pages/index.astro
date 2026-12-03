@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Base title="Home" hideHeader hideFooter>
@@ -62,9 +63,10 @@ import Base from '../layouts/Base.astro';
         display: flex;
         flex-direction: column;
         align-items: center;
+        position: relative; /* Needed for absolute scroll on desktop */
       ">
         
-        <!-- Scroll Indicator (Mobile: In Flow, Desktop: Absolute) -->
+        <!-- Scroll Indicator -->
         <div id="scroll-indicator" style="
           display: flex;
           flex-direction: column;
@@ -73,8 +75,8 @@ import Base from '../layouts/Base.astro';
           cursor: pointer;
           opacity: 0.6;
           transition: opacity 0.3s ease;
-          margin-bottom: 1.5rem; /* Space between scroll and quote */
-          position: static; /* Default to static for mobile stacking */
+          margin-bottom: 1.5rem;
+          position: static; /* Mobile: In Flow */
         ">
           <span style="
             font-family: var(--font-sans);
@@ -168,7 +170,7 @@ import Base from '../layouts/Base.astro';
       background-color: #000;
     ">
 
-      <!-- SCHEDULE SECTION -->
+      <!-- SCHEDULE SECTION (Preview) -->
       <section style="
         color: white;
         text-align: center;
@@ -202,7 +204,7 @@ import Base from '../layouts/Base.astro';
             <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Sun, Dec 6, 2025 · 3:00 PM</span>
           </div>
 
-          <!-- Item 2: Pelleas -->
+          <!-- Item 2: Pelleas (Combined for preview) -->
           <div style="
             flex: 1;
             border-left: 2px solid #555;
@@ -369,46 +371,11 @@ import Base from '../layouts/Base.astro';
         </a>
       </section>
 
-      <!-- CUSTOM FOOTER -->
-      <footer style="
-        background-color: #000;
-        border-top: 1px solid #222;
-        padding: 4rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 2rem;
-      ">
-        <div style="flex: 1; text-align: left; min-width: 200px;">
-          <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0; color: white;">Emilio Vasquez</h3>
-        </div>
-
-        <div style="flex: 1; text-align: center; min-width: 200px;">
-          <a href="/contact" style="color: #ccc; text-decoration: none; border-bottom: 1px solid #555; font-family: var(--font-sans); font-size: 0.9rem; transition: color 0.3s;">
-            Inquiries & Booking
-          </a>
-        </div>
-
-        <div class="social-icons" style="flex: 1; display: flex; justify-content: flex-end; gap: 1.5rem; min-width: 200px;">
-          <a href="https://www.instagram.com/milovasqueez/" target="_blank" style="color: #888; transition: color 0.3s;" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </a>
-          <a href="https://www.youtube.com/@emiliovasquez3399" target="_blank" style="color: #888; transition: color 0.3s;" aria-label="YouTube">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-            </svg>
-          </a>
-        </div>
-      </footer>
-
     </div>
   </div>
+
+  <!-- Shared Footer -->
+  <Footer />
 
   <!-- JAVASCRIPT -->
   <script>
@@ -527,7 +494,6 @@ import Base from '../layouts/Base.astro';
         padding: 1.5rem 1rem !important;
         width: calc(100% + 2rem) !important;
       }
-      /* Hide Media link on mobile to make room */
       .nav-link-mobile-hide {
         display: none !important;
       }
@@ -544,14 +510,13 @@ import Base from '../layouts/Base.astro';
       }
       
       /* Mobile Specific: Make Scroll Indicator Static (Stacked above quote) */
-      /* This prevents it from floating over the text */
       #scroll-indicator {
         position: static !important;
         transform: none !important;
         margin-bottom: 1.5rem;
       }
 
-      /* SCHEDULE */
+      /* SCHEDULE PREVIEW */
       .schedule-grid {
         flex-direction: column !important;
         gap: 2rem !important;
@@ -565,7 +530,7 @@ import Base from '../layouts/Base.astro';
         width: 100%;
       }
 
-      /* BIO */
+      /* BIO PREVIEW */
       #bio-preview {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -588,30 +553,13 @@ import Base from '../layouts/Base.astro';
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
       }
-
-      /* FOOTER */
-      footer {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        padding: 2rem 1.5rem;
-      }
-      footer > div {
-        flex: none !important;
-        width: 100%;
-        text-align: center !important;
-        justify-content: center !important;
-      }
-      .social-icons {
-        justify-content: center !important;
-      }
     }
 
     /* Desktop Specific: Make Scroll Indicator Absolute (Float) */
     @media (min-width: 769px) {
       #scroll-indicator {
         position: absolute !important;
-        bottom: -2rem; /* Position relative to the quote container */
+        bottom: -2rem;
         right: 0;
         margin-bottom: 0;
       }

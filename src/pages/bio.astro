@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
 ---
 
 <Base title="Bio">
@@ -13,13 +14,13 @@ import Base from '../layouts/Base.astro';
     justify-content: center;
     background-color: #000;
     overflow: hidden;
-    margin-top: 0; /* Base layout handles the offset usually, but let's ensure clean start */
+    margin-top: 0;
   ">
     <!-- Subtle background image (blurred/darkened headshot) -->
     <div style="
       position: absolute;
       inset: 0;
-      background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('/images/bio-standing.jpg');
+      background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('/images/bio-bg.jpg');
       background-size: cover;
       background-position: center;
       z-index: 1;
@@ -52,18 +53,19 @@ import Base from '../layouts/Base.astro';
       gap: 4rem;
     " class="bio-grid">
       
-      <!-- Left Column: Image (Sticky) -->
+      <!-- Left Column: Image (Sticky on Desktop, Static on Mobile) -->
       <div class="bio-img-wrapper" style="
         position: sticky;
         top: 100px; /* Account for fixed nav */
         height: fit-content;
         align-self: start;
+        order: 2; /* Desktop: Image on Right? No, let's keep left. Actually, user said text above pic on mobile. */
       ">
         <img src="/images/bio-standing.jpg" alt="Emilio Vasquez" style="
           width: 100%;
           max-width: 500px;
           border-radius: 2px;
-          filter: brightness(0.9); /* Slightly darken to match theme */
+          filter: brightness(0.9);
           box-shadow: 0 20px 50px rgba(0,0,0,0.5);
           display: block;
         " />
@@ -96,10 +98,11 @@ import Base from '../layouts/Base.astro';
       </div>
 
       <!-- Right Column: Text -->
-      <div style="
+      <div class="bio-text-wrapper" style="
         display: flex;
         flex-direction: column;
         justify-content: center;
+        order: 1; /* Mobile: Text on Top */
       ">
         
         <h2 style="
@@ -140,23 +143,51 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <!-- Shared Footer -->
+  <Footer />
+
   <style>
-    /* Responsive Bio Grid */
+    /* 
+      Mobile: 
+      - Grid becomes 1 column
+      - Text (order 1) goes to TOP
+      - Image (order 2) goes to BOTTOM
+      - Image is no longer sticky
+    */
     @media (max-width: 768px) {
       .bio-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
       }
       .bio-img-wrapper {
-        position: relative; /* Not sticky on mobile */
+        position: relative;
         top: 0;
+        order: 2;
+      }
+      .bio-text-wrapper {
+        order: 1;
       }
       .bio-img-wrapper img {
         max-width: 100%;
       }
-      /* Center the download button on mobile */
-      .bio-img-wrapper > div {
-        margin-top: 1rem;
+    }
+    
+    /* Desktop:
+      - Image (order 2? No, let's keep standard LTR reading)
+      - Actually, if we want Text Left, Image Right on desktop:
+      - Text is order 1, Image is order 2. 
+      - Wait, the previous layout had Image Left. 
+      - Let's stick to Image Left, Text Right for desktop to match the "standard" bio look, 
+      - but the user specifically asked for "text above picture" on mobile.
+      - So on Desktop: Image Left (Order 1?), Text Right (Order 2?).
+      - Let's swap orders for desktop to keep Image Left.
+    */
+    @media (min-width: 769px) {
+      .bio-img-wrapper {
+        order: 1;
+      }
+      .bio-text-wrapper {
+        order: 2;
       }
     }
   </style>
