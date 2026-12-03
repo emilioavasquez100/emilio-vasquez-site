@@ -35,10 +35,9 @@ import Base from '../layouts/Base.astro';
     ">
       
       <!-- 
-        NAVIGATION (Fixed in original spot) 
-        This sits at the top of the Hero.
-        When scrolling, the JS below makes the *content* sticky, 
-        but visually it starts here.
+        NAVIGATION 
+        Starts as absolute in Hero. 
+        JS will change it to fixed when scrolling.
       -->
       <div id="nav-wrapper" style="
         position: absolute;
@@ -174,18 +173,21 @@ import Base from '../layouts/Base.astro';
     ">
       <h2 style="font-family: var(--font-serif); font-size: 2.5rem; margin-bottom: 3rem; font-weight: 400; color: #fff;">Upcoming Performances</h2>
 
-      <div style="
+      <!-- UPDATED: Side-by-Side Container -->
+      <div class="schedule-grid" style="
         display: flex;
-        flex-direction: column;
+        flex-direction: row; /* Desktop: Side by Side */
         justify-content: center;
-        align-items: center;
-        gap: 2rem;
+        align-items: stretch;
+        gap: 4rem; /* Space between the two blocks */
         margin-bottom: 3rem;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
       ">
         <!-- Item 1: Messiah -->
         <div style="
-          max-width: 600px;
-          width: 100%;
+          flex: 1;
           border-left: 2px solid #555;
           padding-left: 2rem;
           text-align: left;
@@ -200,8 +202,7 @@ import Base from '../layouts/Base.astro';
 
         <!-- Item 2: Pelleas -->
         <div style="
-          max-width: 600px;
-          width: 100%;
+          flex: 1;
           border-left: 2px solid #555;
           padding-left: 2rem;
           text-align: left;
@@ -211,7 +212,9 @@ import Base from '../layouts/Base.astro';
         ">
           <span style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Debussy's <em>Pelleas et Melisande</em></span>
           <span style="font-family: var(--font-sans); font-size: 0.9rem; color: #aaa;">Curtis Institute · Title Role</span>
-          <div style="display: flex; gap: 1.5rem; margin-top: 0.25rem;">
+          
+          <!-- Dates Stacked -->
+          <div style="display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.5rem;">
              <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Apr 30, 2027 · 7:00 PM</span>
              <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">May 2, 2027 · 2:00 PM</span>
           </div>
@@ -242,10 +245,12 @@ import Base from '../layouts/Base.astro';
       grid-template-columns: 1fr 1fr;
       min-height: 100vh;
     ">
+      <!-- FIXED: Sticky Image -->
       <div class="bio-image-container" style="
         position: sticky;
         top: 0;
         height: 100vh;
+        align-self: start; /* CRITICAL FIX */
         background-image: url('/images/bio-photo.jpg');
         background-size: cover;
         background-position: center;
@@ -466,13 +471,31 @@ import Base from '../layouts/Base.astro';
       if (navWrapper && nav) {
         // If we scroll past the hero, stick the nav to the top
         if (scrollY > heroHeight) {
-           navWrapper.style.position = 'fixed';
+           // Make it Fixed to stay on screen
+           navWrapper.style.position = 'fixed'; 
+           navWrapper.style.top = '0';
+           navWrapper.style.zIndex = '9999';
+           
+           // Add a Spacer to prevent content hiding
+           if (!navWrapper.nextElementSibling || navWrapper.nextElementSibling.id !== 'nav-spacer') {
+             const spacer = document.createElement('div');
+             spacer.id = 'nav-spacer';
+             spacer.style.height = nav.offsetHeight + 'px';
+             navWrapper.parentNode.insertBefore(spacer, navWrapper.nextSibling);
+           }
+
            nav.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
            nav.style.paddingTop = '1rem';
            nav.style.paddingBottom = '1rem';
            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
         } else {
            navWrapper.style.position = 'absolute';
+           navWrapper.style.top = '0';
+           
+           // Remove Spacer if we are back at top
+           const spacer = document.getElementById('nav-spacer');
+           if (spacer) spacer.remove();
+
            nav.style.backgroundColor = 'transparent';
            nav.style.paddingTop = '2rem';
            nav.style.paddingBottom = '2rem';
@@ -528,6 +551,7 @@ import Base from '../layouts/Base.astro';
       .bio-image-container {
         height: 50vh;
         position: relative;
+        align-self: auto; /* Reset sticky on mobile */
       }
       #bio-preview > div:last-child {
         padding: 4rem 2rem;
@@ -548,6 +572,12 @@ import Base from '../layouts/Base.astro';
         width: 100%;
         text-align: center !important;
         justify-content: center !important;
+      }
+      
+      /* SCHEDULE MOBILE STACKING */
+      .schedule-grid {
+        flex-direction: column !important;
+        gap: 2rem !important;
       }
     }
   </style>
