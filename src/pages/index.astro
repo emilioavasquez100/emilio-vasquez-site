@@ -32,16 +32,16 @@ import Base from '../layouts/Base.astro';
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      padding: 0 4rem 4rem 4rem; 
+      padding: 0 4rem 4rem 4rem;
       justify-content: space-between;
     ">
-      
+
       <!-- TOP AREA: NAME & TITLE -->
       <div style="
         width: 100%;
         display: flex;
         flex-direction: column;
-        padding-top: 8rem; 
+        padding-top: 8rem;
       ">
         <div style="
           align-self: flex-start;
@@ -63,7 +63,7 @@ import Base from '../layouts/Base.astro';
         flex-direction: column;
         align-items: center;
       ">
-        
+
         <!-- Scroll Indicator (Mobile: In Flow, Desktop: Absolute) -->
         <div id="scroll-indicator" style="
           display: flex;
@@ -73,8 +73,8 @@ import Base from '../layouts/Base.astro';
           cursor: pointer;
           opacity: 0.6;
           transition: opacity 0.3s ease;
-          margin-bottom: 1.5rem; /* Space between scroll and quote */
-          position: static; /* Default to static for mobile stacking */
+          margin-bottom: 1.5rem;
+          position: static;
         ">
           <span style="
             font-family: var(--font-sans);
@@ -127,7 +127,7 @@ import Base from '../layouts/Base.astro';
     z-index: 10;
     margin-top: 100vh;
   ">
-    
+
     <!-- NAVIGATION -->
     <div id="nav-wrapper" style="
       position: fixed;
@@ -141,7 +141,7 @@ import Base from '../layouts/Base.astro';
         justify-content: center;
         gap: 2.5rem;
         padding: 2rem 4rem;
-        margin-left: -4rem; 
+        margin-left: -4rem;
         margin-right: -4rem;
         background-color: transparent;
         transition: all 0.5s ease;
@@ -151,7 +151,7 @@ import Base from '../layouts/Base.astro';
         letter-spacing: 1.5px;
         width: calc(100% + 8rem);
         box-sizing: border-box;
-        pointer-events: none; 
+        pointer-events: none;
       ">
         <a href="/bio" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Bio</a>
         <a href="/schedule" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Schedule</a>
@@ -199,7 +199,7 @@ import Base from '../layouts/Base.astro';
           ">
             <span style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Handel's <em>Messiah</em></span>
             <span style="font-family: var(--font-sans); font-size: 0.9rem; color: #aaa;">Wichita Symphony · Bass Soloist</span>
-            <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Sun, Dec 6, 2025 · 3:00 PM</span>
+            <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Sun, Dec 6, 2026 · 3:00 PM</span>
           </div>
 
           <!-- Item 2: Pelleas -->
@@ -214,7 +214,7 @@ import Base from '../layouts/Base.astro';
           ">
             <span style="font-family: var(--font-serif); font-size: 1.8rem; color: #fff;">Debussy's <em>Pelleas et Melisande</em></span>
             <span style="font-family: var(--font-sans); font-size: 0.9rem; color: #aaa;">Curtis Institute · Title Role</span>
-            
+
             <div style="display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.5rem;">
                <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">Apr 30, 2027 · 7:00 PM</span>
                <span style="font-family: var(--font-sans); font-size: 0.8rem; color: #777; text-transform: uppercase; letter-spacing: 1px;">May 2, 2027 · 2:00 PM</span>
@@ -258,8 +258,8 @@ import Base from '../layouts/Base.astro';
           background-color: #111;
         ">
           <div style="
-             position: absolute; 
-             inset: 0; 
+             position: absolute;
+             inset: 0;
              background: linear-gradient(to right, rgba(0,0,0,0) 80%, #000 100%);
           "></div>
         </div>
@@ -386,7 +386,7 @@ import Base from '../layouts/Base.astro';
 
         <div style="flex: 1; text-align: center; min-width: 200px;">
           <a href="/contact" style="color: #ccc; text-decoration: none; border-bottom: 1px solid #555; font-family: var(--font-sans); font-size: 0.9rem; transition: color 0.3s;">
-            Inquiries & Booking
+            Inquiries &amp; Booking
           </a>
         </div>
 
@@ -436,8 +436,8 @@ import Base from '../layouts/Base.astro';
 
         quoteContainer.style.transition = 'none';
         quoteContainer.style.transform = 'translateY(20px)';
-        
-        void quoteContainer.offsetWidth; 
+
+        void quoteContainer.offsetWidth;
 
         quoteContainer.style.transition = 'opacity 1s ease, transform 1s ease';
         quoteContainer.style.opacity = '1';
@@ -448,7 +448,7 @@ import Base from '../layouts/Base.astro';
     if (quoteContainer && textEl && authorEl) {
       textEl.textContent = `"${quotes[0].text}"`;
       authorEl.textContent = `— ${quotes[0].author}`;
-      
+
       setTimeout(() => {
         quoteContainer.style.opacity = '1';
         quoteContainer.style.transform = 'translateY(0)';
@@ -472,13 +472,13 @@ import Base from '../layouts/Base.astro';
            nav.style.paddingTop = '1.5rem';
            nav.style.paddingBottom = '1.5rem';
            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
-           nav.style.pointerEvents = 'auto'; 
+           nav.style.pointerEvents = 'auto';
         } else {
            nav.style.backgroundColor = 'transparent';
            nav.style.paddingTop = '2rem';
            nav.style.paddingBottom = '2rem';
            nav.style.boxShadow = 'none';
-           nav.style.pointerEvents = 'none'; 
+           nav.style.pointerEvents = 'none';
         }
       }
 
@@ -502,7 +502,7 @@ import Base from '../layouts/Base.astro';
         if (target) target.scrollIntoView({ behavior: 'smooth' });
       });
     }
-    
+
     const galleryImgs = document.querySelectorAll('.gallery-img');
     galleryImgs.forEach(img => {
       img.addEventListener('mouseenter', () => img.style.transform = 'scale(1.1)');
@@ -519,20 +519,17 @@ import Base from '../layouts/Base.astro';
 
     /* --- MOBILE & TABLET RESPONSIVE STYLES --- */
     @media (max-width: 768px) {
-      
-      /* NAVIGATION: Fix Overflow */
+
       #floating-nav {
         gap: 1.2rem !important;
         font-size: 0.75rem !important;
         padding: 1.5rem 1rem !important;
         width: calc(100% + 2rem) !important;
       }
-      /* Hide Media link on mobile to make room */
       .nav-link-mobile-hide {
         display: none !important;
       }
 
-      /* HERO: Adjustments */
       .hero-section > div:last-child {
         padding: 0 1.5rem 2rem 1.5rem !important;
       }
@@ -542,16 +539,13 @@ import Base from '../layouts/Base.astro';
       #quote-text {
         font-size: 1.3rem !important;
       }
-      
-      /* Mobile Specific: Make Scroll Indicator Static (Stacked above quote) */
-      /* This prevents it from floating over the text */
+
       #scroll-indicator {
         position: static !important;
         transform: none !important;
         margin-bottom: 1.5rem;
       }
 
-      /* SCHEDULE */
       .schedule-grid {
         flex-direction: column !important;
         gap: 2rem !important;
@@ -565,7 +559,6 @@ import Base from '../layouts/Base.astro';
         width: 100%;
       }
 
-      /* BIO */
       #bio-preview {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -583,13 +576,11 @@ import Base from '../layouts/Base.astro';
         min-height: auto;
       }
 
-      /* GALLERY */
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
       }
 
-      /* FOOTER */
       footer {
         flex-direction: column;
         align-items: center;
@@ -607,12 +598,12 @@ import Base from '../layouts/Base.astro';
       }
     }
 
-    /* Desktop Specific: Make Scroll Indicator Absolute (Float) */
+    /* Desktop Specific: Scroll indicator floats in the bottom-right (inside the hero, not clipped) */
     @media (min-width: 769px) {
       #scroll-indicator {
         position: absolute !important;
-        bottom: -2rem; /* Position relative to the quote container */
-        right: 0;
+        bottom: 1rem;
+        right: 4rem;
         margin-bottom: 0;
       }
       #quote-container {

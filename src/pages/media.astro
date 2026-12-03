@@ -2,55 +2,144 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Media">
-  <section style="padding: 5rem 0;">
-    <div class="container">
-      <h1 style="font-size: 3rem; margin-bottom: 3rem; text-align: center;">Media & Videos</h1>
-      
-      <!-- Video Grid -->
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
-        
-        <!-- Video 1 -->
-        <div style="aspect-ratio: 16/9; background: #e0e0e0; border-radius: 4px; overflow: hidden; position: relative;">
-          <!-- This is a placeholder. Replace the src with your YouTube/Vimeo embed -->
-          <iframe 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-            title="Performance Excerpt" 
-            style="width: 100%; height: 100%; border: none;" 
-            allowfullscreen>
-          </iframe>
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; font-family: var(--font-sans); font-size: 0.9rem;">
-            "Nessun Dorma" - Turandot
-          </div>
-        </div>
+<Base title="Media" hideFooter>
 
-        <!-- Video 2 -->
-        <div style="aspect-ratio: 16/9; background: #e0e0e0; border-radius: 4px; overflow: hidden; position: relative;">
-          <iframe 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-            title="Lieder Recital" 
-            style="width: 100%; height: 100%; border: none;" 
-            allowfullscreen>
-          </iframe>
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; font-family: var(--font-sans); font-size: 0.9rem;">
-            "Er, der kein Gluck kann finden" - Die Fischerin
-          </div>
-        </div>
+  <section class="page-head" style="
+    background-color: #000;
+    padding: 7rem 2rem 3rem;
+    text-align: center;
+  ">
+    <h1 style="font-family: var(--font-serif); font-size: 3rem; color: white; margin: 0 0 1rem 0; letter-spacing: 2px;">Media &amp; Videos</h1>
+    <p style="font-family: var(--font-sans); font-size: 1rem; color: #ccc; letter-spacing: 3px; text-transform: uppercase;">Performance Recordings</p>
+  </section>
 
-        <!-- Video 3 -->
-        <div style="aspect-ratio: 16/9; background: #e0e0e0; border-radius: 4px; overflow: hidden; position: relative;">
-          <iframe 
-            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
-            title="Interview" 
-            style="width: 100%; height: 100%; border: none;" 
-            allowfullscreen>
-          </iframe>
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); color: white; padding: 1rem; font-family: var(--font-sans); font-size: 0.9rem;">
-            Interview: The Art of the Baritone
-          </div>
-        </div>
+  <section style="
+    background-color: #000;
+    color: white;
+    padding: 2rem 2rem 5rem;
+  ">
+    <div class="video-grid" style="
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5rem;
+    ">
 
+      <!-- Video 1 -->
+      <div class="video-card">
+        <div style="position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden;">
+          <iframe src="https://www.youtube.com/embed/uEKl1TjLn6o" title="Media video 1" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <!-- Replace the caption text below with the real title/role -->
+        <div class="video-caption">Add caption</div>
       </div>
+
+      <!-- Video 2 -->
+      <div class="video-card">
+        <div style="position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden;">
+          <iframe src="https://www.youtube.com/embed/q5SK_kOzm8o" title="Media video 2" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <!-- Replace the caption text below with the real title/role -->
+        <div class="video-caption">Add caption</div>
+      </div>
+
+      <!-- Video 3 -->
+      <div class="video-card">
+        <div style="position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden;">
+          <iframe src="https://www.youtube.com/embed/9G_F1O6zov0" title="Media video 3" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <!-- Replace the caption text below with the real title/role -->
+        <div class="video-caption">Add caption</div>
+      </div>
+
+      <!-- Video 4 -->
+      <div class="video-card">
+        <div style="position: relative; aspect-ratio: 16/9; background: #111; overflow: hidden;">
+          <iframe src="https://www.youtube.com/embed/dbCMfsotEqE" title="Media video 4" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <!-- Replace the caption text below with the real title/role -->
+        <div class="video-caption">Add caption</div>
+      </div>
+
     </div>
   </section>
+
+  <!-- SHARED INLINE FOOTER (identical on every page) -->
+  <footer style="
+    background-color: #000;
+    border-top: 1px solid #222;
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  ">
+    <div style="flex: 1; text-align: left; min-width: 200px;">
+      <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0; color: white;">Emilio Vasquez</h3>
+    </div>
+
+    <div style="flex: 1; text-align: center; min-width: 200px;">
+      <a href="/contact" style="color: #ccc; text-decoration: none; border-bottom: 1px solid #555; font-family: var(--font-sans); font-size: 0.9rem; transition: color 0.3s;">
+        Inquiries &amp; Booking
+      </a>
+    </div>
+
+    <div class="social-icons" style="flex: 1; display: flex; justify-content: flex-end; gap: 1.5rem; min-width: 200px;">
+      <a href="https://www.instagram.com/milovasqueez/" target="_blank" style="color: #888; transition: color 0.3s;" aria-label="Instagram">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+      <a href="https://www.youtube.com/@emiliovasquez3399" target="_blank" style="color: #888; transition: color 0.3s;" aria-label="YouTube">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <style>
+    .video-card {
+      border: 1px solid #222;
+      border-radius: 2px;
+      overflow: hidden;
+      background: #0a0a0a;
+    }
+    .video-caption {
+      padding: 0.9rem 1.1rem;
+      border-top: 1px solid #222;
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-style: italic;
+      color: #aaa;
+    }
+
+    @media (max-width: 768px) {
+      .page-head { padding: 6rem 1.25rem 2rem; }
+      .page-head h1 { font-size: 2.2rem !important; }
+      .page-head h1 + p { font-size: 0.85rem !important; }
+      .video-grid { grid-template-columns: 1fr !important; gap: 1.5rem !important; }
+
+      /* Footer (mobile) */
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+      footer > div {
+        flex: none !important;
+        width: 100%;
+        text-align: center !important;
+        justify-content: center !important;
+      }
+      .social-icons { justify-content: center !important; }
+    }
+  </style>
+
 </Base>
