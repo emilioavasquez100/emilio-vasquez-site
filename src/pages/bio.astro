@@ -3,65 +3,162 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Bio">
-  <section style="padding: 5rem 0;">
-    <div class="container" style="max-width: 800px;">
-      
-      <!-- Bio Header -->
-            <div style="display: flex; gap: 3rem; align-items: center; margin-bottom: 3rem;">
-        <img src="/IMG_3401.JPG" alt="Emilio Vasquez" style="width: 250px; border-radius: 2px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);" />
-        <div>
-          <h1 style="font-size: 3rem; margin-bottom: 1rem;">Biography</h1>
-          <p style="color: var(--secondary-text);">A Baritone of rare power and exquisite taste.</p>
-        </div>
-      </div>
-      
-      <!-- The Story -->
-      <div style="font-size: 1.1rem; line-height: 1.8; color: var(--text-color); margin-bottom: 3rem;">
-        <p style="margin-bottom: 1.5rem;">
-          Emilio Vasquez is a Baritone known for his warm, velvety tone and magnetic stage presence. 
-          A champion of the lyric baritone repertoire, he has appeared in leading roles with major opera houses 
-          across the United States and Europe.
-        </p>
-        <p style="margin-bottom: 1.5rem;">
-          Critics have praised his "exquisite taste" and "masterclass in vocal control" (NPR). 
-          His performances are characterized by a deep commitment to the poetry of the text and a 
-          seamless integration of musical and dramatic expression.
-        </p>
-        <p>
-          In addition to his operatic work, Emilio is a passionate recitalist, championing new American 
-          songs and the works of early 20th-century composers.
-        </p>
-      </div>
+  
+  <!-- Bio Hero / Intro -->
+  <section style="
+    position: relative;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    overflow: hidden;
+    margin-top: 0; /* Base layout handles the offset usually, but let's ensure clean start */
+  ">
+    <!-- Subtle background image (blurred/darkened headshot) -->
+    <div style="
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.9)), url('/images/bio-standing.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: 1;
+    "></div>
 
-      <!-- Milestones & Awards -->
-      <h2 style="font-size: 2rem; margin-bottom: 1.5rem; margin-top: 3rem;">Milestones & Honors</h2>
-      <ul style="list-style: none; padding: 0;">
-        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
-          <span style="position: absolute; left: 0; color: var(--accent-color);">•</span>
-          <strong>National Opera Award Nominee</strong> – Best Baritone (2023)
-        </li>
-        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
-          <span style="position: absolute; left: 0; color: var(--accent-color);">•</span>
-          <strong>Featured Artist</strong> – New York Philharmonic New Voices Series (2024)
-        </li>
-        <li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
-          <span style="position: absolute; left: 0; color: var(--accent-color);">•</span>
-          <strong>Principal Baritone</strong> – Metropolitan Opera (2022–Present)
-        </li>
-      </ul>
-
-      <!-- Press Kit CTA -->
-      <div style="margin-top: 4rem; padding: 2rem; border: 1px solid #e0e0e0; text-align: center; background: #fff;">
-        <h3 style="margin-bottom: 1rem;">Media Inquiries</h3>
-        <p style="margin-bottom: 1.5rem; color: var(--secondary-text);">
-          For high-resolution photos, bios, and technical riders, please download our official press kit.
-        </p>
-        <!-- This will be a real link to a PDF once you have one -->
-        <a href="#" style="display: inline-block; padding: 1rem 2rem; border: 1px solid var(--accent-color); color: var(--accent-color); font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">
-          Download Press Kit (PDF)
-        </a>
-      </div>
-
+    <div style="
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 4rem 2rem;
+    ">
+      <h1 style="font-family: var(--font-serif); font-size: 4rem; color: white; margin: 0 0 1rem 0; letter-spacing: 2px;">Biography</h1>
+      <p style="font-family: var(--font-sans); font-size: 1.2rem; color: #ccc; letter-spacing: 2px; text-transform: uppercase;">Emilio Vasquez</p>
     </div>
   </section>
+
+  <!-- Main Bio Content -->
+  <section style="
+    background-color: #000;
+    color: white;
+    padding: 4rem 2rem;
+    min-height: 100vh;
+  ">
+    
+    <div style="
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    " class="bio-grid">
+      
+      <!-- Left Column: Image (Sticky) -->
+      <div class="bio-img-wrapper" style="
+        position: sticky;
+        top: 100px; /* Account for fixed nav */
+        height: fit-content;
+        align-self: start;
+      ">
+        <img src="/images/bio-standing.jpg" alt="Emilio Vasquez" style="
+          width: 100%;
+          max-width: 500px;
+          border-radius: 2px;
+          filter: brightness(0.9); /* Slightly darken to match theme */
+          box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+          display: block;
+        " />
+        <div style="
+          margin-top: 1.5rem;
+          text-align: center;
+        ">
+          <a href="/downloads/cv.pdf" style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.5rem;
+            border: 1px solid #444;
+            color: #ccc;
+            text-decoration: none;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+          ">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download CV
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Column: Text -->
+      <div style="
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      ">
+        
+        <h2 style="
+          font-family: var(--font-serif);
+          font-size: 2.2rem;
+          line-height: 1.3;
+          color: #fff;
+          margin-bottom: 2rem;
+          font-weight: 400;
+        ">
+          Baritone Emilio Vasquez is quickly establishing himself as a versatile and engaging performer in opera and concert repertoire.
+        </h2>
+
+        <div class="bio-text" style="
+          font-family: var(--font-sans);
+          color: #aaa;
+          line-height: 1.8;
+          font-size: 1.1rem;
+        ">
+          <p style="margin-bottom: 1.5rem;">
+            Currently a Master’s candidate at the Curtis Institute of Music, he appeared in 2026 as Demetrius in Britten’s <em style="color: #fff;">A Midsummer Night’s Dream</em>, and in 2025 as Count Almaviva in <em style="color: #fff;">Le nozze di Figaro</em> and Pangloss in <em style="color: #fff;">Candide</em>. In the spring of 2027, he is slated to sing the role of Pelleas in Debussy’s <em style="color: #fff;">Pelleas et Melisande</em> at the Curtis Institute. In the winter of 2026, he is slated as the bass soloist of Handel’s <em style="color: #fff;">Messiah</em> with the Wichita Symphony.
+          </p>
+
+          <p style="margin-bottom: 1.5rem;">
+            Most recently, he has appeared in performance with the Georg Solti Academy, as a soloist in concert with Curtis Symphony Orchestra and Yannick Nézet-Séguin performing selections of <em style="color: #fff;">Des Knaben Wunderhorn</em>, and as a soloist in concert with the Cleveland Youth Orchestra in Severance Hall. 
+          </p>
+
+          <p style="margin-bottom: 1.5rem;">
+            In the summer of 2025, he returned to the Opera Theatre of Saint Louis for his second year as a Gerdine Young Artist, covering the role of Dr. Malatesta in <em style="color: #fff;">Don Pasquale</em>, and also joined the Ravinia Festival as a Steans Vocal Fellow.
+          </p>
+
+          <p>
+            A recent graduate of the University of Cincinnati College-Conservatory of Music, Emilio’s stage credits there include Count Almaviva (<em style="color: #fff;">Le nozze di Figaro</em>), Aeneas (<em style="color: #fff;">Dido and Aeneas</em>), Jupiter (<em style="color: #fff;">Orpheus in the Underworld</em>), and Marco (<em style="color: #fff;">Gianni Schicchi</em>). He has also performed Schaunard in Puccini’s <em style="color: #fff;">La bohème</em> with ISOFOMorelia.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <style>
+    /* Responsive Bio Grid */
+    @media (max-width: 768px) {
+      .bio-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .bio-img-wrapper {
+        position: relative; /* Not sticky on mobile */
+        top: 0;
+      }
+      .bio-img-wrapper img {
+        max-width: 100%;
+      }
+      /* Center the download button on mobile */
+      .bio-img-wrapper > div {
+        margin-top: 1rem;
+      }
+    }
+  </style>
+
 </Base>

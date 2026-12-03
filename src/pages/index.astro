@@ -32,8 +32,7 @@ import Base from '../layouts/Base.astro';
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      /* Increased bottom padding to push quotes/scroll indicator down safely */
-      padding: 0 4rem 6rem 4rem; 
+      padding: 0 4rem 4rem 4rem; 
       justify-content: space-between;
     ">
       
@@ -42,12 +41,10 @@ import Base from '../layouts/Base.astro';
         width: 100%;
         display: flex;
         flex-direction: column;
-        /* Padding top to avoid the fixed nav */
         padding-top: 8rem; 
       ">
         <div style="
           align-self: flex-start;
-          margin-left: 0; /* Controlled by parent padding */
           display: flex;
           flex-direction: column;
         ">
@@ -56,17 +53,43 @@ import Base from '../layouts/Base.astro';
         </div>
       </div>
 
-      <!-- FLEX SPACER to push bottom content down -->
+      <!-- FLEX SPACER -->
       <div style="flex-grow: 1;"></div>
 
-      <!-- BOTTOM AREA: QUOTES & SCROLL INDICATOR -->
+      <!-- BOTTOM AREA: SCROLL INDICATOR + QUOTES -->
       <div style="
         width: 100%;
         display: flex;
         flex-direction: column;
         align-items: center;
-        position: relative;
       ">
+        
+        <!-- Scroll Indicator (Mobile: In Flow, Desktop: Absolute) -->
+        <div id="scroll-indicator" style="
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          cursor: pointer;
+          opacity: 0.6;
+          transition: opacity 0.3s ease;
+          margin-bottom: 1.5rem; /* Space between scroll and quote */
+          position: static; /* Default to static for mobile stacking */
+        ">
+          <span style="
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: white;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+          ">Scroll</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: scroll-bounce 2s infinite;">
+            <path d="M5 9l7 7L19 9"/>
+          </svg>
+        </div>
+
         <!-- Quote -->
         <div id="quote-container" style="
           text-align: center;
@@ -75,7 +98,6 @@ import Base from '../layouts/Base.astro';
           opacity: 0;
           transform: translateY(20px);
           transition: opacity 1s ease, transform 1s ease;
-          margin-bottom: 2rem; /* Space for scroll indicator */
         ">
           <p id="quote-text" style="
             font-family: var(--font-serif);
@@ -94,46 +116,19 @@ import Base from '../layouts/Base.astro';
             display: block;
           "></span>
         </div>
-
-        <!-- Scroll Indicator (Desktop: Bottom Right) -->
-        <div id="scroll-indicator" style="
-          position: absolute;
-          bottom: 0;
-          right: 0;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 8px;
-          cursor: pointer;
-          opacity: 0.6;
-          transition: opacity 0.3s ease;
-        ">
-          <span style="
-            font-family: var(--font-sans);
-            font-size: 0.6rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: white;
-            writing-mode: vertical-rl;
-            transform: rotate(180deg);
-          ">Scroll</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: scroll-bounce 2s infinite;">
-            <path d="M5 9l7 7L19 9"/>
-          </svg>
-        </div>
       </div>
 
     </div>
   </section>
 
-  <!-- 2. MAIN CONTENT WRAPPER (Contains Scrolling Content) -->
+  <!-- 2. MAIN CONTENT WRAPPER -->
   <div style="
     position: relative;
     z-index: 10;
     margin-top: 100vh;
   ">
     
-    <!-- NAVIGATION (Fixed to viewport) -->
+    <!-- NAVIGATION -->
     <div id="nav-wrapper" style="
       position: fixed;
       top: 0;
@@ -160,7 +155,7 @@ import Base from '../layouts/Base.astro';
       ">
         <a href="/bio" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Bio</a>
         <a href="/schedule" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Schedule</a>
-        <a href="/media" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Media</a>
+        <a href="/media" class="nav-link nav-link-mobile-hide" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Media</a>
         <a href="/gallery" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Gallery</a>
         <a href="/contact" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Contact</a>
       </nav>
@@ -473,14 +468,12 @@ import Base from '../layouts/Base.astro';
 
       if (nav && navWrapper) {
         if (scrollY > heroHeight) {
-           // SCROLLED PAST HERO
            nav.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
            nav.style.paddingTop = '1.5rem';
            nav.style.paddingBottom = '1.5rem';
            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
            nav.style.pointerEvents = 'auto'; 
         } else {
-           // IN HERO
            nav.style.backgroundColor = 'transparent';
            nav.style.paddingTop = '2rem';
            nav.style.paddingBottom = '2rem';
@@ -489,7 +482,6 @@ import Base from '../layouts/Base.astro';
         }
       }
 
-      // 2. SCROLL INDICATOR
       if (scrollIndicator) {
         if (scrollY > 50) {
           scrollIndicator.style.opacity = '0';
@@ -526,39 +518,40 @@ import Base from '../layouts/Base.astro';
     }
 
     /* --- MOBILE & TABLET RESPONSIVE STYLES --- */
-    
     @media (max-width: 768px) {
       
-      /* NAVIGATION: Prevent Overflow */
+      /* NAVIGATION: Fix Overflow */
       #floating-nav {
-        gap: 1rem !important;
-        font-size: 0.7rem !important;
+        gap: 1.2rem !important;
+        font-size: 0.75rem !important;
         padding: 1.5rem 1rem !important;
         width: calc(100% + 2rem) !important;
       }
-      /* Hide Media link on very small screens to ensure fit */
-      .nav-link:nth-child(3) {
-        display: none;
+      /* Hide Media link on mobile to make room */
+      .nav-link-mobile-hide {
+        display: none !important;
       }
 
-      /* HERO: Adjust Padding and Fonts */
+      /* HERO: Adjustments */
       .hero-section > div:last-child {
-        padding: 0 1.5rem 5rem 1.5rem !important;
+        padding: 0 1.5rem 2rem 1.5rem !important;
       }
       h1 {
         font-size: 3rem !important;
       }
       #quote-text {
-        font-size: 1.2rem !important;
+        font-size: 1.3rem !important;
       }
-      /* Move Scroll Indicator to Bottom Center on Mobile */
+      
+      /* Mobile Specific: Make Scroll Indicator Static (Stacked above quote) */
+      /* This prevents it from floating over the text */
       #scroll-indicator {
-        right: 50% !important;
-        transform: translateX(50%);
-        bottom: 0;
+        position: static !important;
+        transform: none !important;
+        margin-bottom: 1.5rem;
       }
 
-      /* SCHEDULE: Stack vertically */
+      /* SCHEDULE */
       .schedule-grid {
         flex-direction: column !important;
         gap: 2rem !important;
@@ -572,7 +565,7 @@ import Base from '../layouts/Base.astro';
         width: 100%;
       }
 
-      /* BIO: Stack vertically */
+      /* BIO */
       #bio-preview {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -582,7 +575,6 @@ import Base from '../layouts/Base.astro';
         position: relative;
         align-self: auto;
       }
-      /* Remove the gradient overlay on mobile as it looks odd when stacked */
       .bio-image-container > div {
         background: none !important;
       }
@@ -590,17 +582,14 @@ import Base from '../layouts/Base.astro';
         padding: 3rem 1.5rem !important;
         min-height: auto;
       }
-      .bio-text-container h2 {
-        font-size: 1.8rem !important;
-      }
 
-      /* GALLERY: 2 Columns */
+      /* GALLERY */
       .gallery-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
       }
 
-      /* FOOTER: Stack */
+      /* FOOTER */
       footer {
         flex-direction: column;
         align-items: center;
@@ -618,17 +607,16 @@ import Base from '../layouts/Base.astro';
       }
     }
 
-    /* Small Mobile (e.g. iPhone SE) */
-    @media (max-width: 480px) {
-      .gallery-grid {
-        grid-template-columns: 1fr; /* 1 column on very small screens */
+    /* Desktop Specific: Make Scroll Indicator Absolute (Float) */
+    @media (min-width: 769px) {
+      #scroll-indicator {
+        position: absolute !important;
+        bottom: -2rem; /* Position relative to the quote container */
+        right: 0;
+        margin-bottom: 0;
       }
-      #floating-nav {
-        gap: 0.8rem !important;
-      }
-      /* Hide Gallery link on very small screens if needed, or just keep it tight */
-      .nav-link:nth-child(4) {
-        /* display: none; */ /* Uncomment if it's still overflowing */
+      #quote-container {
+        position: relative;
       }
     }
   </style>
