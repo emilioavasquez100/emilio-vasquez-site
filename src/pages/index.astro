@@ -18,7 +18,7 @@ import Base from '../layouts/Base.astro';
     <div style="
       position: absolute;
       top: 0; left: 0; width: 100%; height: 100%;
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.9) 100%), url('/images/hero2.jpg');
+      background-image: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%), url('/images/hero2.jpg');
       background-size: cover;
       background-position: center;
       z-index: 1;
@@ -32,53 +32,57 @@ import Base from '../layouts/Base.astro';
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
-      justify-content: center;
-      padding: 4rem; /* Standard padding, Nav floats above this */
+      /* Increased bottom padding to push quotes/scroll indicator down safely */
+      padding: 0 4rem 6rem 4rem; 
+      justify-content: space-between;
     ">
       
-      <!-- NAME & TITLE -->
+      <!-- TOP AREA: NAME & TITLE -->
       <div style="
-        align-self: flex-start;
-        margin-left: 4rem;
-        margin-right: 4rem;
+        width: 100%;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        /* Padding top to avoid the fixed nav */
+        padding-top: 8rem; 
       ">
-        <h1 style="color: white; font-family: var(--font-serif); font-size: 4.5rem; line-height: 1.1; margin: 0; letter-spacing: 2px;">Emilio Vasquez</h1>
-        <p style="color: #ddd; font-family: var(--font-sans); font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; font-weight: 300;">Baritone</p>
+        <div style="
+          align-self: flex-start;
+          margin-left: 0; /* Controlled by parent padding */
+          display: flex;
+          flex-direction: column;
+        ">
+          <h1 style="color: white; font-family: var(--font-serif); font-size: 4.5rem; line-height: 1.1; margin: 0; letter-spacing: 2px;">Emilio Vasquez</h1>
+          <p style="color: #ddd; font-family: var(--font-sans); font-size: 1.2rem; letter-spacing: 4px; text-transform: uppercase; margin-top: 0.5rem; font-weight: 300;">Baritone</p>
+        </div>
       </div>
 
+      <!-- FLEX SPACER to push bottom content down -->
       <div style="flex-grow: 1;"></div>
 
-      <!-- QUOTES -->
-      <div id="quote-wrapper" style="
+      <!-- BOTTOM AREA: QUOTES & SCROLL INDICATOR -->
+      <div style="
         width: 100%;
-        height: 120px;
         display: flex;
-        justify-content: center;
+        flex-direction: column;
         align-items: center;
-        overflow: hidden;
-        padding-left: 4rem;
-        padding-right: 4rem;
-        box-sizing: border-box;
         position: relative;
-        margin-bottom: 2rem;
       ">
+        <!-- Quote -->
         <div id="quote-container" style="
           text-align: center;
           max-width: 800px;
           width: 100%;
           opacity: 0;
-          transform: translateX(50px);
+          transform: translateY(20px);
           transition: opacity 1s ease, transform 1s ease;
+          margin-bottom: 2rem; /* Space for scroll indicator */
         ">
           <p id="quote-text" style="
             font-family: var(--font-serif);
             font-style: italic;
             color: rgba(255, 255, 255, 0.95);
             font-size: 1.8rem;
-            margin: 0 0 0.8rem 0;
+            margin: 0 0 1rem 0;
             line-height: 1.4;
           "></p>
           <span id="quote-author" style="
@@ -87,13 +91,15 @@ import Base from '../layouts/Base.astro';
             color: rgba(255, 255, 255, 0.6);
             text-transform: uppercase;
             letter-spacing: 1px;
+            display: block;
           "></span>
         </div>
 
+        <!-- Scroll Indicator (Desktop: Bottom Right) -->
         <div id="scroll-indicator" style="
           position: absolute;
-          right: 4rem;
-          bottom: -2.5rem; /* Adjusted slightly to sit lower */
+          bottom: 0;
+          right: 0;
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -123,43 +129,40 @@ import Base from '../layouts/Base.astro';
   <!-- 2. MAIN CONTENT WRAPPER (Contains Scrolling Content) -->
   <div style="
     position: relative;
-    z-index: 10; /* Higher than Hero (1), Lower than Fixed Nav (9999) */
-    margin-top: 100vh; /* Pushes content below the fixed hero */
+    z-index: 10;
+    margin-top: 100vh;
   ">
     
-    <!-- NAVIGATION (Fixed to viewport, sits above everything) -->
+    <!-- NAVIGATION (Fixed to viewport) -->
     <div id="nav-wrapper" style="
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 9999; /* Highest Z-Index to stay on top */
+      z-index: 9999;
     ">
       <nav id="floating-nav" style="
         display: flex;
         justify-content: center;
         gap: 2.5rem;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-        padding-left: 4rem;
-        padding-right: 4rem;
+        padding: 2rem 4rem;
         margin-left: -4rem; 
         margin-right: -4rem;
         background-color: transparent;
-        transition: background-color 0.5s ease, padding 0.5s ease, box-shadow 0.5s ease, pointer-events 0.1s;
+        transition: all 0.5s ease;
         font-family: var(--font-sans);
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 1.5px;
         width: calc(100% + 8rem);
         box-sizing: border-box;
-        pointer-events: none; /* Allow clicks to pass through when in Hero mode */
+        pointer-events: none; 
       ">
-        <a href="/bio" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Bio</a>
-        <a href="/schedule" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Schedule</a>
-        <a href="/media" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Media</a>
-        <a href="/gallery" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Gallery</a>
-        <a href="/contact" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Contact</a>
+        <a href="/bio" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Bio</a>
+        <a href="/schedule" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Schedule</a>
+        <a href="/media" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Media</a>
+        <a href="/gallery" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Gallery</a>
+        <a href="/contact" class="nav-link" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Contact</a>
       </nav>
     </div>
 
@@ -266,8 +269,8 @@ import Base from '../layouts/Base.astro';
           "></div>
         </div>
 
-        <div style="
-          padding: 0 4rem;
+        <div class="bio-text-container" style="
+          padding: 4rem;
           display: flex;
           flex-direction: column;
           justify-content: center;
@@ -382,25 +385,25 @@ import Base from '../layouts/Base.astro';
         flex-wrap: wrap;
         gap: 2rem;
       ">
-        <div style="flex: 1; text-align: left;">
+        <div style="flex: 1; text-align: left; min-width: 200px;">
           <h3 style="font-family: var(--font-serif); font-size: 1.5rem; margin: 0; color: white;">Emilio Vasquez</h3>
         </div>
 
-        <div style="flex: 1; text-align: center;">
+        <div style="flex: 1; text-align: center; min-width: 200px;">
           <a href="/contact" style="color: #ccc; text-decoration: none; border-bottom: 1px solid #555; font-family: var(--font-sans); font-size: 0.9rem; transition: color 0.3s;">
             Inquiries & Booking
           </a>
         </div>
 
-        <div style="flex: 1; display: flex; justify-content: flex-end; gap: 1.5rem;">
-          <a href="#" style="color: #888; transition: color 0.3s;" aria-label="Instagram">
+        <div class="social-icons" style="flex: 1; display: flex; justify-content: flex-end; gap: 1.5rem; min-width: 200px;">
+          <a href="https://www.instagram.com/milovasqueez/" target="_blank" style="color: #888; transition: color 0.3s;" aria-label="Instagram">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
               <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
               <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
             </svg>
           </a>
-          <a href="#" style="color: #888; transition: color 0.3s;" aria-label="YouTube">
+          <a href="https://www.youtube.com/@emiliovasquez3399" target="_blank" style="color: #888; transition: color 0.3s;" aria-label="YouTube">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
               <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
@@ -429,7 +432,7 @@ import Base from '../layouts/Base.astro';
     function rotateQuote() {
       if (!quoteContainer) return;
       quoteContainer.style.opacity = '0';
-      quoteContainer.style.transform = 'translateX(-50px)';
+      quoteContainer.style.transform = 'translateY(-20px)';
 
       setTimeout(() => {
         currentIndex = (currentIndex + 1) % quotes.length;
@@ -437,13 +440,13 @@ import Base from '../layouts/Base.astro';
         authorEl.textContent = `— ${quotes[currentIndex].author}`;
 
         quoteContainer.style.transition = 'none';
-        quoteContainer.style.transform = 'translateX(50px)';
+        quoteContainer.style.transform = 'translateY(20px)';
         
         void quoteContainer.offsetWidth; 
 
         quoteContainer.style.transition = 'opacity 1s ease, transform 1s ease';
         quoteContainer.style.opacity = '1';
-        quoteContainer.style.transform = 'translateX(0)';
+        quoteContainer.style.transform = 'translateY(0)';
       }, 1000);
     }
 
@@ -453,7 +456,7 @@ import Base from '../layouts/Base.astro';
       
       setTimeout(() => {
         quoteContainer.style.opacity = '1';
-        quoteContainer.style.transform = 'translateX(0)';
+        quoteContainer.style.transform = 'translateY(0)';
       }, 100);
 
       setInterval(rotateQuote, 10000);
@@ -469,24 +472,20 @@ import Base from '../layouts/Base.astro';
       const scrollY = window.scrollY;
 
       if (nav && navWrapper) {
-        // The Nav is always Fixed. We just change its visual style based on scroll.
-        
         if (scrollY > heroHeight) {
            // SCROLLED PAST HERO
-           // Add background, shadow, reduce padding
            nav.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
            nav.style.paddingTop = '1.5rem';
            nav.style.paddingBottom = '1.5rem';
            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
-           nav.style.pointerEvents = 'auto'; // Allow clicks
+           nav.style.pointerEvents = 'auto'; 
         } else {
            // IN HERO
-           // Transparent, no shadow, larger padding
            nav.style.backgroundColor = 'transparent';
            nav.style.paddingTop = '2rem';
            nav.style.paddingBottom = '2rem';
            nav.style.boxShadow = 'none';
-           nav.style.pointerEvents = 'none'; // Let clicks pass to hero content if needed
+           nav.style.pointerEvents = 'none'; 
         }
       }
 
@@ -503,7 +502,6 @@ import Base from '../layouts/Base.astro';
     };
 
     window.addEventListener('scroll', handleScroll);
-    // Call once on load to set initial state
     handleScroll();
 
     if (scrollIndicator) {
@@ -527,11 +525,54 @@ import Base from '../layouts/Base.astro';
       60% { transform: translateY(-3px); }
     }
 
-    /* Gallery Grid Responsive */
+    /* --- MOBILE & TABLET RESPONSIVE STYLES --- */
+    
     @media (max-width: 768px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
+      
+      /* NAVIGATION: Prevent Overflow */
+      #floating-nav {
+        gap: 1rem !important;
+        font-size: 0.7rem !important;
+        padding: 1.5rem 1rem !important;
+        width: calc(100% + 2rem) !important;
       }
+      /* Hide Media link on very small screens to ensure fit */
+      .nav-link:nth-child(3) {
+        display: none;
+      }
+
+      /* HERO: Adjust Padding and Fonts */
+      .hero-section > div:last-child {
+        padding: 0 1.5rem 5rem 1.5rem !important;
+      }
+      h1 {
+        font-size: 3rem !important;
+      }
+      #quote-text {
+        font-size: 1.2rem !important;
+      }
+      /* Move Scroll Indicator to Bottom Center on Mobile */
+      #scroll-indicator {
+        right: 50% !important;
+        transform: translateX(50%);
+        bottom: 0;
+      }
+
+      /* SCHEDULE: Stack vertically */
+      .schedule-grid {
+        flex-direction: column !important;
+        gap: 2rem !important;
+        align-items: center;
+      }
+      .schedule-grid > div {
+        border-left: none;
+        border-top: 1px solid #555;
+        padding-left: 0;
+        padding-top: 1.5rem;
+        width: 100%;
+      }
+
+      /* BIO: Stack vertically */
       #bio-preview {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -541,18 +582,30 @@ import Base from '../layouts/Base.astro';
         position: relative;
         align-self: auto;
       }
-      #bio-preview > div:last-child {
-        padding: 4rem 2rem;
+      /* Remove the gradient overlay on mobile as it looks odd when stacked */
+      .bio-image-container > div {
+        background: none !important;
+      }
+      .bio-text-container {
+        padding: 3rem 1.5rem !important;
         min-height: auto;
       }
-      h2 {
-        font-size: 2rem;
+      .bio-text-container h2 {
+        font-size: 1.8rem !important;
       }
+
+      /* GALLERY: 2 Columns */
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      /* FOOTER: Stack */
       footer {
         flex-direction: column;
         align-items: center;
         text-align: center;
-        padding: 2rem;
+        padding: 2rem 1.5rem;
       }
       footer > div {
         flex: none !important;
@@ -560,18 +613,22 @@ import Base from '../layouts/Base.astro';
         text-align: center !important;
         justify-content: center !important;
       }
-      .schedule-grid {
-        flex-direction: column !important;
-        gap: 2rem !important;
+      .social-icons {
+        justify-content: center !important;
       }
-      
-      /* Nav adjustments for mobile */
+    }
+
+    /* Small Mobile (e.g. iPhone SE) */
+    @media (max-width: 480px) {
+      .gallery-grid {
+        grid-template-columns: 1fr; /* 1 column on very small screens */
+      }
       #floating-nav {
-        gap: 1rem !important;
-        font-size: 0.7rem !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-        width: calc(100% + 2rem) !important;
+        gap: 0.8rem !important;
+      }
+      /* Hide Gallery link on very small screens if needed, or just keep it tight */
+      .nav-link:nth-child(4) {
+        /* display: none; */ /* Uncomment if it's still overflowing */
       }
     }
   </style>
