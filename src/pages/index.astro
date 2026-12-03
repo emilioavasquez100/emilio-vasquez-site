@@ -32,14 +32,10 @@ import Base from '../layouts/Base.astro';
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
+      justify-content: center;
+      padding: 4rem; /* Standard padding, Nav floats above this */
     ">
       
-      <!-- SPACER: Keeps Title from jumping when Nav becomes fixed -->
-      <div id="hero-nav-spacer" style="
-        height: 100px; /* Approx height of the nav */
-        width: 100%;
-      "></div>
-
       <!-- NAME & TITLE -->
       <div style="
         align-self: flex-start;
@@ -67,6 +63,7 @@ import Base from '../layouts/Base.astro';
         padding-right: 4rem;
         box-sizing: border-box;
         position: relative;
+        margin-bottom: 2rem;
       ">
         <div id="quote-container" style="
           text-align: center;
@@ -96,7 +93,7 @@ import Base from '../layouts/Base.astro';
         <div id="scroll-indicator" style="
           position: absolute;
           right: 4rem;
-          bottom: 2.5rem;
+          bottom: -2.5rem; /* Adjusted slightly to sit lower */
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -123,20 +120,20 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- 2. MAIN CONTENT WRAPPER (Contains Nav + Scrolling Content) -->
+  <!-- 2. MAIN CONTENT WRAPPER (Contains Scrolling Content) -->
   <div style="
     position: relative;
     z-index: 10; /* Higher than Hero (1), Lower than Fixed Nav (9999) */
     margin-top: 100vh; /* Pushes content below the fixed hero */
   ">
     
-    <!-- NAVIGATION (Moved OUT of Hero to fix stacking issues) -->
+    <!-- NAVIGATION (Fixed to viewport, sits above everything) -->
     <div id="nav-wrapper" style="
-      position: absolute;
+      position: fixed;
       top: 0;
       left: 0;
       width: 100%;
-      z-index: 100;
+      z-index: 9999; /* Highest Z-Index to stay on top */
     ">
       <nav id="floating-nav" style="
         display: flex;
@@ -149,19 +146,20 @@ import Base from '../layouts/Base.astro';
         margin-left: -4rem; 
         margin-right: -4rem;
         background-color: transparent;
-        transition: background-color 0.5s ease, padding 0.5s ease, box-shadow 0.5s ease;
+        transition: background-color 0.5s ease, padding 0.5s ease, box-shadow 0.5s ease, pointer-events 0.1s;
         font-family: var(--font-sans);
         font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 1.5px;
         width: calc(100% + 8rem);
         box-sizing: border-box;
+        pointer-events: none; /* Allow clicks to pass through when in Hero mode */
       ">
-        <a href="/bio" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Bio</a>
-        <a href="/schedule" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Schedule</a>
-        <a href="/media" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Media</a>
-        <a href="/gallery" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Gallery</a>
-        <a href="/contact" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400;">Contact</a>
+        <a href="/bio" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Bio</a>
+        <a href="/schedule" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Schedule</a>
+        <a href="/media" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Media</a>
+        <a href="/gallery" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Gallery</a>
+        <a href="/contact" style="color: rgba(255,255,255,0.8); text-decoration: none; transition: color 0.3s; font-weight: 400; pointer-events: auto;">Contact</a>
       </nav>
     </div>
 
@@ -464,45 +462,31 @@ import Base from '../layouts/Base.astro';
     // NAV & SCROLL LOGIC
     const nav = document.getElementById('floating-nav');
     const navWrapper = document.getElementById('nav-wrapper');
-    const heroSpacer = document.getElementById('hero-nav-spacer');
     const scrollIndicator = document.getElementById('scroll-indicator');
     const heroHeight = window.innerHeight;
 
     const handleScroll = () => {
       const scrollY = window.scrollY;
 
-      if (navWrapper && nav) {
-        // If we scroll past the hero, stick the nav to the top
+      if (nav && navWrapper) {
+        // The Nav is always Fixed. We just change its visual style based on scroll.
+        
         if (scrollY > heroHeight) {
-           // Make it Fixed to stay on screen
-           navWrapper.style.position = 'fixed'; 
-           navWrapper.style.top = '0';
-           navWrapper.style.left = '0';
-           navWrapper.style.width = '100%';
-           navWrapper.style.zIndex = '9999';
-
-           // Hide the spacer in the hero (since the real nav is fixed now)
-           if (heroSpacer) heroSpacer.style.height = '0';
-
-           nav.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
-           nav.style.paddingTop = '1rem';
-           nav.style.paddingBottom = '1rem';
+           // SCROLLED PAST HERO
+           // Add background, shadow, reduce padding
+           nav.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+           nav.style.paddingTop = '1.5rem';
+           nav.style.paddingBottom = '1.5rem';
            nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.5)';
+           nav.style.pointerEvents = 'auto'; // Allow clicks
         } else {
-           // Reset to Absolute (inside the main content flow, but visually over hero)
-           navWrapper.style.position = 'absolute';
-           navWrapper.style.top = '0';
-           navWrapper.style.left = '0';
-           navWrapper.style.width = '100%';
-           navWrapper.style.zIndex = '100';
-
-           // Show the spacer in the hero to reserve space
-           if (heroSpacer) heroSpacer.style.height = nav.offsetHeight + 'px';
-
+           // IN HERO
+           // Transparent, no shadow, larger padding
            nav.style.backgroundColor = 'transparent';
            nav.style.paddingTop = '2rem';
            nav.style.paddingBottom = '2rem';
            nav.style.boxShadow = 'none';
+           nav.style.pointerEvents = 'none'; // Let clicks pass to hero content if needed
         }
       }
 
@@ -519,6 +503,7 @@ import Base from '../layouts/Base.astro';
     };
 
     window.addEventListener('scroll', handleScroll);
+    // Call once on load to set initial state
     handleScroll();
 
     if (scrollIndicator) {
@@ -578,6 +563,15 @@ import Base from '../layouts/Base.astro';
       .schedule-grid {
         flex-direction: column !important;
         gap: 2rem !important;
+      }
+      
+      /* Nav adjustments for mobile */
+      #floating-nav {
+        gap: 1rem !important;
+        font-size: 0.7rem !important;
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        width: calc(100% + 2rem) !important;
       }
     }
   </style>
